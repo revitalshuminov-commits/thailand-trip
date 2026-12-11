@@ -15,23 +15,27 @@
             --border: #e2e8f0;
             
             /* צבעי אזורים לפי הטבלה המקורית */
-            --flight-bg: #fdf2f8;
+            --flight-bg: #fce7f3;
             --flight-border: #ec4899;
-            --chiangmai-bg: #fefce8;
+            --chiangmai-bg: #fef9c3;
             --chiangmai-border: #eab308;
-            --kohsamui-bg: #fff7ed;
+            --kohsamui-bg: #ffedd5;
             --kohsamui-border: #f97316;
-            --krabi-bg: #eff6ff;
+            --krabi-bg: #dbeafe;
             --krabi-border: #3b82f6;
-            --phuket-bg: #fef2f2;
+            --phuket-bg: #fee2e2;
             --phuket-border: #ef4444;
-            --transit-bg: #f8fafc;
+            --transit-bg: #f1f5f9;
             --transit-border: #94a3b8;
         }
 
         * {
             box-sizing: border-box;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -45,7 +49,7 @@
         header {
             background: linear-gradient(135deg, #0d9488, #0284c7);
             color: white;
-            padding: 24px 16px;
+            padding: 20px 16px;
             text-align: center;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
             position: sticky;
@@ -65,9 +69,140 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 1050px;
             margin: 0 auto;
             padding: 16px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 0 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* עיצוב לוח השנה (הטבלה הראשית) */
+        .calendar-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .calendar-table {
+            width: 100%;
+            min-width: 780px;
+            border-collapse: collapse;
+            table-layout: fixed;
+            background: white;
+        }
+
+        .calendar-table th {
+            background: #1e293b;
+            color: white;
+            padding: 10px 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+
+        .calendar-table td {
+            border: 1px solid #cbd5e1;
+            vertical-align: top;
+            padding: 8px;
+            height: 115px;
+            font-size: 0.82rem;
+            transition: transform 0.1s, filter 0.1s;
+        }
+
+        .calendar-table td.has-day {
+            cursor: pointer;
+        }
+
+        .calendar-table td.has-day:hover {
+            filter: brightness(0.95);
+            box-shadow: inset 0 0 0 2px rgba(0,0,0,0.2);
+        }
+
+        .calendar-table td.empty-cell {
+            background: #f8fafc;
+        }
+
+        .cal-date {
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cal-loc {
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            color: #0f172a;
+            background: rgba(255,255,255,0.65);
+            padding: 2px 6px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .cal-act {
+            line-height: 1.35;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .cal-note-dot {
+            width: 8px;
+            height: 8px;
+            background: #0d9488;
+            border-radius: 50%;
+            display: inline-block;
+            title: "יש הערה שמורה";
+        }
+
+        /* צבעי תאים בטבלה */
+        td.flight { background-color: var(--flight-bg); }
+        td.chiangmai { background-color: var(--chiangmai-bg); }
+        td.kohsamui { background-color: var(--kohsamui-bg); }
+        td.krabi { background-color: var(--krabi-bg); }
+        td.phuket { background-color: var(--phuket-bg); }
+        td.transit { background-color: var(--transit-bg); }
+
+        /* מקרא צבעים */
+        .legend {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            color: var(--text-muted);
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            border: 1px solid rgba(0,0,0,0.15);
         }
 
         /* כפתורי סינון */
@@ -101,24 +236,6 @@
         }
 
         /* אזור משימות ובירורים */
-        .section-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            border: 1px solid var(--border);
-        }
-
-        .section-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin: 0 0 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
         .todo-input-group {
             display: flex;
             gap: 8px;
@@ -196,7 +313,7 @@
             padding: 4px;
         }
 
-        /* כרטיסי ימים */
+        /* כרטיסי ימים מפורטים */
         .day-card {
             background: var(--card-bg);
             border-radius: 16px;
@@ -204,7 +321,7 @@
             margin-bottom: 14px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.04);
             border-right: 6px solid var(--border);
-            transition: transform 0.1s;
+            scroll-margin-top: 90px;
         }
 
         .day-card.flight { background: var(--flight-bg); border-right-color: var(--flight-border); }
@@ -231,7 +348,7 @@
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 12px;
-            background: rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.85);
             border: 1px solid rgba(0,0,0,0.08);
         }
 
@@ -243,7 +360,7 @@
         }
 
         .day-notes-box {
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.85);
             border-radius: 10px;
             padding: 10px;
             border: 1px solid rgba(0,0,0,0.08);
@@ -264,13 +381,12 @@
             color: #94a3b8;
         }
 
-        /* סרגל גיבוי תחתון */
         .backup-bar {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
             justify-content: center;
-            margin-top: 24px;
+            margin-top: 16px;
         }
 
         .status-toast {
@@ -296,10 +412,44 @@
 
 <header>
     <h1>🇹🇭 הטיול שלי לתאילנד</h1>
-    <p>25.2.2027 – 17.3.2027 | נשמר אוטומטית בטלפון</p>
+    <p>25.2.2027 – 17.3.2027 | לוח שנה, פירוט יומי וגיבוי</p>
 </header>
 
 <div class="container">
+
+    <!-- טבלת לוח שנה בראש העמוד -->
+    <div class="section-card">
+        <div class="section-title">
+            <span>📅 מבט על – טבלת המסלול השבועית</span>
+            <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">לחצי על יום בטבלה כדי לקפוץ להערות שלו 👇</span>
+        </div>
+        
+        <div class="calendar-wrapper">
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th>יום ראשון</th>
+                        <th>יום שני</th>
+                        <th>יום שלישי</th>
+                        <th>יום רביעי</th>
+                        <th>יום חמישי</th>
+                        <th>יום שישי</th>
+                        <th>יום שבת</th>
+                    </tr>
+                </thead>
+                <tbody id="calendarBody"></tbody>
+            </table>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><span class="legend-color" style="background: var(--flight-bg);"></span> טיסה בינלאומית</div>
+            <div class="legend-item"><span class="legend-color" style="background: var(--chiangmai-bg);"></span> צ'אנג מאי ופאי</div>
+            <div class="legend-item"><span class="legend-color" style="background: var(--kohsamui-bg);"></span> קוסמוי</div>
+            <div class="legend-item"><span class="legend-color" style="background: var(--krabi-bg);"></span> קראבי</div>
+            <div class="legend-item"><span class="legend-color" style="background: var(--phuket-bg);"></span> פוקט</div>
+            <div class="legend-item"><span class="legend-color" style="background: var(--transit-bg);"></span> מעברים וטיסות פנים</div>
+        </div>
+    </div>
 
     <!-- רשימת משימות ובירורים -->
     <div class="section-card">
@@ -321,14 +471,14 @@
         <button class="filter-btn" onclick="filterDays('transit', this)">✈️ טיסות ומעברים</button>
     </div>
 
-    <!-- רשימת הימים -->
+    <!-- רשימת הימים המפורטת -->
     <div id="itineraryContainer"></div>
 
     <!-- גיבוי ושחזור -->
     <div class="section-card">
         <h2 class="section-title">💾 גיבוי ושחזור נתונים</h2>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0;">
-            כל שינוי שתעשי נשמר אוטומטית בדפדפן בטלפון (עובד גם ללא אינטרנט). מומלץ מדי פעם לשמור קובץ גיבוי לוואטסאפ או לגוגל דרייב.
+            כל הערה או משימה נשמרת אוטומטית בטלפון (עובד גם ללא אינטרנט). מומלץ לשמור קובץ גיבוי מדי פעם.
         </p>
         <div class="backup-bar">
             <button class="btn" onclick="exportBackup()">⬇️ הורד קובץ גיבוי</button>
@@ -343,28 +493,32 @@
 <div class="status-toast" id="toast">השינויים נשמרו בטלפון ✓</div>
 
 <script>
+    // dayOfWeek: 0 = ראשון, 1 = שני, ..., 6 = שבת
     const defaultItinerary = [
-        { id: 1, date: "25.2.27", dayName: "יום חמישי", location: "ישראל ✈️ בנגקוק", category: "flight", activity: "יום טיסה בלבד", notes: "" },
-        { id: 2, date: "26.2.27", dayName: "יום שישי", location: "בנגקוק ✈️ צ'אנג מאי", category: "transit", activity: "יום טיסות בלבד", notes: "" },
-        { id: 3, date: "27.2.27", dayName: "יום שבת", location: "צ'אנג מאי / פאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 1)", notes: "" },
-        { id: 4, date: "28.2.27", dayName: "יום ראשון", location: "צ'אנג מאי / פאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 2)", notes: "" },
-        { id: 5, date: "1.3.27", dayName: "יום שני", location: "צ'אנג מאי / פאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 3)", notes: "" },
-        { id: 6, date: "2.3.27", dayName: "יום שלישי", location: "צ'אנג מאי", category: "chiangmai", activity: "יום אומגות קינגקונג (Kingkong Smile Zipline)", notes: "" },
-        { id: 7, date: "3.3.27", dayName: "יום רביעי", location: "צ'אנג מאי", category: "chiangmai", activity: "סדנת בישול", notes: "" },
-        { id: 8, date: "4.3.27", dayName: "יום חמישי", location: "צ'אנג מאי ✈️ קוסמוי", category: "transit", activity: "יום מעבר וטיסה לצ'אנג מאי - קוסמוי", notes: "" },
-        { id: 9, date: "5.3.27", dayName: "יום שישי", location: "קוסמוי", category: "kohsamui", activity: "טיול אופנוע ים (חן תאילנד)", notes: "" },
-        { id: 10, date: "6.3.27", dayName: "יום שבת", location: "קוסמוי", category: "kohsamui", activity: "מופע אש קוקוטמאס (לברר באקסל של בתאל)", notes: "" },
-        { id: 11, date: "7.3.27", dayName: "יום ראשון", location: "קוסמוי", category: "kohsamui", activity: "טיול טרקטורונים", notes: "" },
-        { id: 12, date: "8.3.27", dayName: "יום שני", location: "קוסמוי", category: "kohsamui", activity: "תצפית יפה בקוסמוי - Jungle Club", notes: "" },
-        { id: 13, date: "9.3.27", dayName: "יום שלישי", location: "קוסמוי ✈️ קראבי", category: "transit", activity: "טיסה מקוסמוי לקראבי", notes: "" },
-        { id: 14, date: "10.3.27", dayName: "יום רביעי", location: "קראבי", category: "krabi", activity: "טיול יום לריילי ביץ' (Railay Beach)", notes: "" },
-        { id: 15, date: "11.3.27", dayName: "יום חמישי", location: "קראבי", category: "krabi", activity: "טיול לאי הונג קונג (דרך Klook)", notes: "" },
-        { id: 16, date: "12.3.27", dayName: "יום שישי", location: "קראבי", category: "krabi", activity: "יום במלון ומנוחה", notes: "" },
-        { id: 17, date: "13.3.27", dayName: "יום שבת", location: "קראבי ➡️ פוקט", category: "transit", activity: "מעבר קראבי - פוקט (רכב יום טיול - לקחת מספר מבתאל)", notes: "" },
-        { id: 18, date: "14.3.27", dayName: "יום ראשון", location: "פוקט", category: "phuket", activity: "טיול 4 איים - Klook (לברר מול מי סוגרים)", notes: "" },
-        { id: 19, date: "15.3.27", dayName: "יום שני", location: "פוקט", category: "phuket", activity: "יום ספא", notes: "" },
-        { id: 20, date: "16.3.27", dayName: "יום שלישי", location: "פוקט", category: "phuket", activity: "יום במלון מנוחה", notes: "" },
-        { id: 21, date: "17.3.27", dayName: "יום רביעי", location: "פוקט ✈️ ישראל", category: "flight", activity: "יום עזיבה לארץ", notes: "" }
+        { id: 1, week: 0, dayOfWeek: 4, date: "25.2.27", dayName: "יום חמישי", location: "ישראל ✈️ בנגקוק", shortLoc: "ישראל - בנגקוק", category: "flight", activity: "יום טיסה בלבד", notes: "" },
+        { id: 2, week: 0, dayOfWeek: 5, date: "26.2.27", dayName: "יום שישי", location: "בנגקוק ✈️ צ'אנג מאי", shortLoc: "בנגקוק - צ'אנג מאי", category: "transit", activity: "יום טיסות בלבד", notes: "" },
+        { id: 3, week: 0, dayOfWeek: 6, date: "27.2.27", dayName: "יום שבת", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 1)", notes: "" },
+        
+        { id: 4, week: 1, dayOfWeek: 0, date: "28.2.27", dayName: "יום ראשון", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 2)", notes: "" },
+        { id: 5, week: 1, dayOfWeek: 1, date: "1.3.27", dayName: "יום שני", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 3)", notes: "" },
+        { id: 6, week: 1, dayOfWeek: 2, date: "2.3.27", dayName: "יום שלישי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "יום אומגות קינגקונג", notes: "" },
+        { id: 7, week: 1, dayOfWeek: 3, date: "3.3.27", dayName: "יום רביעי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "סדנת בישול", notes: "" },
+        { id: 8, week: 1, dayOfWeek: 4, date: "4.3.27", dayName: "יום חמישי", location: "צ'אנג מאי ✈️ קוסמוי", shortLoc: "צ'אנג מאי - קוסמוי", category: "transit", activity: "יום מעבר וטיסה", notes: "" },
+        { id: 9, week: 1, dayOfWeek: 5, date: "5.3.27", dayName: "יום שישי", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "טיול אופנוע ים (חן תאילנד)", notes: "" },
+        { id: 10, week: 1, dayOfWeek: 6, date: "6.3.27", dayName: "יום שבת", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "מופע אש קוקוטמאס (לברר באקסל של בתאל)", notes: "" },
+        
+        { id: 11, week: 2, dayOfWeek: 0, date: "7.3.27", dayName: "יום ראשון", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "טיול טרקטורונים", notes: "" },
+        { id: 12, week: 2, dayOfWeek: 1, date: "8.3.27", dayName: "יום שני", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "תצפית יפה בקוסמוי - Jungle Club", notes: "" },
+        { id: 13, week: 2, dayOfWeek: 2, date: "9.3.27", dayName: "יום שלישי", location: "קוסמוי ✈️ קראבי", shortLoc: "קוסמוי - קראבי", category: "transit", activity: "טיסה מקוסמוי לקראבי", notes: "" },
+        { id: 14, week: 2, dayOfWeek: 3, date: "10.3.27", dayName: "יום רביעי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "טיול יום לריילי ביץ'", notes: "" },
+        { id: 15, week: 2, dayOfWeek: 4, date: "11.3.27", dayName: "יום חמישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "טיול לאי הונג קונג (Klook)", notes: "" },
+        { id: 16, week: 2, dayOfWeek: 5, date: "12.3.27", dayName: "יום שישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום במלון", notes: "" },
+        { id: 17, week: 2, dayOfWeek: 6, date: "13.3.27", dayName: "יום שבת", location: "קראבי ➡️ פוקט", shortLoc: "קראבי - פוקט", category: "transit", activity: "רכב יום טיול (מספר מבתאל)", notes: "" },
+        
+        { id: 18, week: 3, dayOfWeek: 0, date: "14.3.27", dayName: "יום ראשון", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "טיול 4 איים - Klook (לברר מול מי)", notes: "" },
+        { id: 19, week: 3, dayOfWeek: 1, date: "15.3.27", dayName: "יום שני", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום ספא", notes: "" },
+        { id: 20, week: 3, dayOfWeek: 2, date: "16.3.27", dayName: "יום שלישי", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום במלון מנוחה", notes: "" },
+        { id: 21, week: 3, dayOfWeek: 3, date: "17.3.27", dayName: "יום רביעי", location: "פוקט ✈️ ישראל", shortLoc: "פוקט - ישראל", category: "flight", activity: "יום עזיבה לארץ", notes: "" }
     ];
 
     const defaultTodos = [
@@ -375,15 +529,15 @@
     ];
 
     let appData = {
-        itinerary: JSON.parse(localStorage.getItem('thailand_itinerary_2027')) || defaultItinerary,
-        todos: JSON.parse(localStorage.getItem('thailand_todos_2027')) || defaultTodos
+        itinerary: JSON.parse(localStorage.getItem('thailand_itinerary_v2')) || defaultItinerary,
+        todos: JSON.parse(localStorage.getItem('thailand_todos_v2')) || defaultTodos
     };
 
     let currentFilter = 'all';
 
     function saveData() {
-        localStorage.setItem('thailand_itinerary_2027', JSON.stringify(appData.itinerary));
-        localStorage.setItem('thailand_todos_2027', JSON.stringify(appData.todos));
+        localStorage.setItem('thailand_itinerary_v2', JSON.stringify(appData.itinerary));
+        localStorage.setItem('thailand_todos_v2', JSON.stringify(appData.todos));
         showToast("נשמר בטלפון ✓");
     }
 
@@ -392,6 +546,51 @@
         toast.textContent = msg;
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function renderCalendar() {
+        const tbody = document.getElementById('calendarBody');
+        tbody.innerHTML = '';
+
+        for (let w = 0; w < 4; w++) {
+            const tr = document.createElement('tr');
+            for (let d = 0; d < 7; d++) {
+                const td = document.createElement('td');
+                const dayObj = appData.itinerary.find(item => item.week === w && item.dayOfWeek === d);
+                
+                if (dayObj) {
+                    td.className = `has-day ${dayObj.category}`;
+                    td.onclick = () => scrollToDay(dayObj.id);
+                    const hasNote = dayObj.notes && dayObj.notes.trim().length > 0;
+                    td.innerHTML = `
+                        <div class="cal-date">
+                            <span>${dayObj.date}</span>
+                            ${hasNote ? '<span class="cal-note-dot" title="קיימת הערה שמורה"></span>' : ''}
+                        </div>
+                        <div class="cal-loc">${dayObj.shortLoc}</div>
+                        <div class="cal-act">${dayObj.activity}</div>
+                    `;
+                } else {
+                    td.className = 'empty-cell';
+                }
+                tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+        }
+    }
+
+    function scrollToDay(id) {
+        // אם יש סינון פעיל שמסתיר את היום, נחזיר להצגת הכל
+        if (currentFilter !== 'all') {
+            const allBtn = document.querySelector('.filter-btn');
+            filterDays('all', allBtn);
+        }
+        const el = document.getElementById(`day-card-${id}`);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+            el.style.boxShadow = '0 0 0 3px #0d9488';
+            setTimeout(() => el.style.boxShadow = '', 1500);
+        }
     }
 
     function renderTodos() {
@@ -439,7 +638,7 @@
     function filterDays(category, btn) {
         currentFilter = category;
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        if (btn) btn.classList.add('active');
         renderItinerary();
     }
 
@@ -448,6 +647,7 @@
         if (day) {
             day.notes = value;
             saveData();
+            renderCalendar(); // מעדכן את הנקודה הירוקה בטבלה
         }
     }
 
@@ -462,6 +662,7 @@
         filtered.forEach(day => {
             const card = document.createElement('div');
             card.className = `day-card ${day.category}`;
+            card.id = `day-card-${day.id}`;
             card.innerHTML = `
                 <div class="day-header">
                     <span class="day-date">${day.dayName}, ${day.date}</span>
@@ -501,6 +702,7 @@
                 if (imported.itinerary && imported.todos) {
                     appData = imported;
                     saveData();
+                    renderCalendar();
                     renderTodos();
                     renderItinerary();
                     showToast("הנתונים שוחזרו בהצלחה! ✓");
@@ -516,12 +718,13 @@
 
     function resetData() {
         if (confirm("האם את בטוחה שברצונך לאפס את כל ההערות והמשימות לברירת המחדל?")) {
-            localStorage.removeItem('thailand_itinerary_2027');
-            localStorage.removeItem('thailand_todos_2027');
+            localStorage.removeItem('thailand_itinerary_v2');
+            localStorage.removeItem('thailand_todos_v2');
             appData = {
                 itinerary: JSON.parse(JSON.stringify(defaultItinerary)),
                 todos: JSON.parse(JSON.stringify(defaultTodos))
             };
+            renderCalendar();
             renderTodos();
             renderItinerary();
             showToast("הנתונים אופסו ✓");
@@ -529,6 +732,7 @@
     }
 
     // אתחול ראשוני
+    renderCalendar();
     renderTodos();
     renderItinerary();
 </script>
