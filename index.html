@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הטיול שלי לתאילנד 2027 🌴</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #0d9488;
+            --primary-dark: #0f766e;
+            --border: #e2e8f0;
+            
+            /* צבעי אזורים לפי הטבלה המקורית */
+            --flight-bg: #fdf2f8;
+            --flight-border: #ec4899;
+            --chiangmai-bg: #fefce8;
+            --chiangmai-border: #eab308;
+            --kohsamui-bg: #fff7ed;
+            --kohsamui-border: #f97316;
+            --krabi-bg: #eff6ff;
+            --krabi-border: #3b82f6;
+            --phuket-bg: #fef2f2;
+            --phuket-border: #ef4444;
+            --transit-bg: #f8fafc;
+            --transit-border: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0d9488, #0284c7);
+            color: white;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* כפתורי סינון */
+        .filters {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+        }
+        .filters::-webkit-scrollbar { display: none; }
+
+        .filter-btn {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            color: var(--text-main);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* אזור משימות ובירורים */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 0 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .todo-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .todo-input-group input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover { background: var(--primary-dark); }
+        .btn-outline {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .todo-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 10px;
+        }
+        .todo-item:last-child { border-bottom: none; }
+
+        .todo-item label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        .todo-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .todo-item.done span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px;
+        }
+
+        /* כרטיסי ימים */
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border-right: 6px solid var(--border);
+            transition: transform 0.1s;
+        }
+
+        .day-card.flight { background: var(--flight-bg); border-right-color: var(--flight-border); }
+        .day-card.chiangmai { background: var(--chiangmai-bg); border-right-color: var(--chiangmai-border); }
+        .day-card.kohsamui { background: var(--kohsamui-bg); border-right-color: var(--kohsamui-border); }
+        .day-card.krabi { background: var(--krabi-bg); border-right-color: var(--krabi-border); }
+        .day-card.phuket { background: var(--phuket-bg); border-right-color: var(--phuket-border); }
+        .day-card.transit { background: var(--transit-bg); border-right-color: var(--transit-border); }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .day-date {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .day-badge {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.8);
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .day-activity {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 6px 0 12px;
+            line-height: 1.4;
+        }
+
+        .day-notes-box {
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 10px;
+            padding: 10px;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .day-notes-box textarea {
+            width: 100%;
+            border: none;
+            background: transparent;
+            resize: vertical;
+            min-height: 44px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .day-notes-box textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        /* סרגל גיבוי תחתון */
+        .backup-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .status-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 200;
+        }
+
+        .status-toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🇹🇭 הטיול שלי לתאילנד</h1>
+    <p>25.2.2027 – 17.3.2027 | נשמר אוטומטית בטלפון</p>
+</header>
+
+<div class="container">
+
+    <!-- רשימת משימות ובירורים -->
+    <div class="section-card">
+        <h2 class="section-title">📝 בירורים ומשימות לפני ובמהלך הטיול</h2>
+        <div class="todo-input-group">
+            <input type="text" id="newTodoInput" placeholder="הוספת משימה או בירור חדש...">
+            <button class="btn" onclick="addTodo()">הוסף</button>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+    </div>
+
+    <!-- סינון לפי יעד -->
+    <div class="filters" id="filterButtons">
+        <button class="filter-btn active" onclick="filterDays('all', this)">הכל (21 ימים)</button>
+        <button class="filter-btn" onclick="filterDays('chiangmai', this)">🟡 צ'אנג מאי ופאי</button>
+        <button class="filter-btn" onclick="filterDays('kohsamui', this)">🟠 קוסמוי</button>
+        <button class="filter-btn" onclick="filterDays('krabi', this)">🔵 קראבי</button>
+        <button class="filter-btn" onclick="filterDays('phuket', this)">🔴 פוקט</button>
+        <button class="filter-btn" onclick="filterDays('transit', this)">✈️ טיסות ומעברים</button>
+    </div>
+
+    <!-- רשימת הימים -->
+    <div id="itineraryContainer"></div>
+
+    <!-- גיבוי ושחזור -->
+    <div class="section-card">
+        <h2 class="section-title">💾 גיבוי ושחזור נתונים</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0;">
+            כל שינוי שתעשי נשמר אוטומטית בדפדפן בטלפון (עובד גם ללא אינטרנט). מומלץ מדי פעם לשמור קובץ גיבוי לוואטסאפ או לגוגל דרייב.
+        </p>
+        <div class="backup-bar">
+            <button class="btn" onclick="exportBackup()">⬇️ הורד קובץ גיבוי</button>
+            <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">⬆️ שחזר מקובץ גיבוי</button>
+            <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importBackup(event)">
+            <button class="btn btn-outline" style="color: #ef4444;" onclick="resetData()">🔄 איפוס לברירת מחדל</button>
+        </div>
+    </div>
+
+</div>
+
+<div class="status-toast" id="toast">השינויים נשמרו בטלפון ✓</div>
+
+<script>
+    const defaultItinerary = [
+        { id: 1, date: "25.2.27", dayName: "יום חמישי", location: "ישראל ✈️ בנגקוק", category: "flight", activity: "יום טיסה בלבד", notes: "" },
+        { id: 2, date: "26.2.27", dayName: "יום שישי", location: "בנגקוק ✈️ צ'אנג מאי", category: "transit", activity: "יום טיסות בלבד", notes: "" },
+        { id: 3, date: "27.2.27", dayName: "יום שבת", location: "צ'אנג מאי / פאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 1)", notes: "" },
+        { id: 4, date: "28.2.27", dayName: "יום ראשון", location: "צ'אנג מאי / פאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 2)", notes: "" },
+        { id: 5, date: "1.3.27", dayName: "יום שני", location: "צ'אנג מאי / פאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 3)", notes: "" },
+        { id: 6, date: "2.3.27", dayName: "יום שלישי", location: "צ'אנג מאי", category: "chiangmai", activity: "יום אומגות קינגקונג (Kingkong Smile Zipline)", notes: "" },
+        { id: 7, date: "3.3.27", dayName: "יום רביעי", location: "צ'אנג מאי", category: "chiangmai", activity: "סדנת בישול", notes: "" },
+        { id: 8, date: "4.3.27", dayName: "יום חמישי", location: "צ'אנג מאי ✈️ קוסמוי", category: "transit", activity: "יום מעבר וטיסה לצ'אנג מאי - קוסמוי", notes: "" },
+        { id: 9, date: "5.3.27", dayName: "יום שישי", location: "קוסמוי", category: "kohsamui", activity: "טיול אופנוע ים (חן תאילנד)", notes: "" },
+        { id: 10, date: "6.3.27", dayName: "יום שבת", location: "קוסמוי", category: "kohsamui", activity: "מופע אש קוקוטמאס (לברר באקסל של בתאל)", notes: "" },
+        { id: 11, date: "7.3.27", dayName: "יום ראשון", location: "קוסמוי", category: "kohsamui", activity: "טיול טרקטורונים", notes: "" },
+        { id: 12, date: "8.3.27", dayName: "יום שני", location: "קוסמוי", category: "kohsamui", activity: "תצפית יפה בקוסמוי - Jungle Club", notes: "" },
+        { id: 13, date: "9.3.27", dayName: "יום שלישי", location: "קוסמוי ✈️ קראבי", category: "transit", activity: "טיסה מקוסמוי לקראבי", notes: "" },
+        { id: 14, date: "10.3.27", dayName: "יום רביעי", location: "קראבי", category: "krabi", activity: "טיול יום לריילי ביץ' (Railay Beach)", notes: "" },
+        { id: 15, date: "11.3.27", dayName: "יום חמישי", location: "קראבי", category: "krabi", activity: "טיול לאי הונג קונג (דרך Klook)", notes: "" },
+        { id: 16, date: "12.3.27", dayName: "יום שישי", location: "קראבי", category: "krabi", activity: "יום במלון ומנוחה", notes: "" },
+        { id: 17, date: "13.3.27", dayName: "יום שבת", location: "קראבי ➡️ פוקט", category: "transit", activity: "מעבר קראבי - פוקט (רכב יום טיול - לקחת מספר מבתאל)", notes: "" },
+        { id: 18, date: "14.3.27", dayName: "יום ראשון", location: "פוקט", category: "phuket", activity: "טיול 4 איים - Klook (לברר מול מי סוגרים)", notes: "" },
+        { id: 19, date: "15.3.27", dayName: "יום שני", location: "פוקט", category: "phuket", activity: "יום ספא", notes: "" },
+        { id: 20, date: "16.3.27", dayName: "יום שלישי", location: "פוקט", category: "phuket", activity: "יום במלון מנוחה", notes: "" },
+        { id: 21, date: "17.3.27", dayName: "יום רביעי", location: "פוקט ✈️ ישראל", category: "flight", activity: "יום עזיבה לארץ", notes: "" }
+    ];
+
+    const defaultTodos = [
+        { id: 101, text: "לברר באקסל של בתאל לגבי מופע אש / מסעדת קוקוטמאס (6.3)", done: false },
+        { id: 102, text: "לקחת מספר מבתאל לרכב יום טיול מקראבי לפוקט (13.3)", done: false },
+        { id: 103, text: "לברר מול מי סוגרים טיול 4 איים בפוקט דרך Klook (14.3)", done: false },
+        { id: 104, text: "לוודא סגירת טיול אופנוע ים דרך חן תאילנד (5.3)", done: false }
+    ];
+
+    let appData = {
+        itinerary: JSON.parse(localStorage.getItem('thailand_itinerary_2027')) || defaultItinerary,
+        todos: JSON.parse(localStorage.getItem('thailand_todos_2027')) || defaultTodos
+    };
+
+    let currentFilter = 'all';
+
+    function saveData() {
+        localStorage.setItem('thailand_itinerary_2027', JSON.stringify(appData.itinerary));
+        localStorage.setItem('thailand_todos_2027', JSON.stringify(appData.todos));
+        showToast("נשמר בטלפון ✓");
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function renderTodos() {
+        const list = document.getElementById('todoList');
+        list.innerHTML = '';
+        appData.todos.forEach(todo => {
+            const li = document.createElement('li');
+            li.className = `todo-item ${todo.done ? 'done' : ''}`;
+            li.innerHTML = `
+                <label>
+                    <input type="checkbox" ${todo.done ? 'checked' : ''} onchange="toggleTodo(${todo.id})">
+                    <span>${todo.text}</span>
+                </label>
+                <button class="delete-btn" onclick="deleteTodo(${todo.id})" title="מחק">✕</button>
+            `;
+            list.appendChild(li);
+        });
+    }
+
+    function addTodo() {
+        const input = document.getElementById('newTodoInput');
+        const text = input.value.trim();
+        if (!text) return;
+        appData.todos.unshift({ id: Date.now(), text, done: false });
+        input.value = '';
+        saveData();
+        renderTodos();
+    }
+
+    function toggleTodo(id) {
+        const todo = appData.todos.find(t => t.id === id);
+        if (todo) {
+            todo.done = !todo.done;
+            saveData();
+            renderTodos();
+        }
+    }
+
+    function deleteTodo(id) {
+        appData.todos = appData.todos.filter(t => t.id !== id);
+        saveData();
+        renderTodos();
+    }
+
+    function filterDays(category, btn) {
+        currentFilter = category;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderItinerary();
+    }
+
+    function updateNote(id, value) {
+        const day = appData.itinerary.find(d => d.id === id);
+        if (day) {
+            day.notes = value;
+            saveData();
+        }
+    }
+
+    function renderItinerary() {
+        const container = document.getElementById('itineraryContainer');
+        container.innerHTML = '';
+
+        const filtered = currentFilter === 'all' 
+            ? appData.itinerary 
+            : appData.itinerary.filter(d => d.category === currentFilter);
+
+        filtered.forEach(day => {
+            const card = document.createElement('div');
+            card.className = `day-card ${day.category}`;
+            card.innerHTML = `
+                <div class="day-header">
+                    <span class="day-date">${day.dayName}, ${day.date}</span>
+                    <span class="day-badge">${day.location}</span>
+                </div>
+                <div class="day-activity">${day.activity}</div>
+                <div class="day-notes-box">
+                    <textarea 
+                        placeholder="הוסיפי כאן פרטי מלון, שעות טיסה, קישורים או הערות ליום הזה..." 
+                        onchange="updateNote(${day.id}, this.value)"
+                    >${day.notes}</textarea>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function exportBackup() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        const today = new Date().toISOString().slice(0,10);
+        downloadAnchor.setAttribute("download", `thailand-trip-backup-${today}.json`);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+        showToast("קובץ הגיבוי הורד למכשיר ✓");
+    }
+
+    function importBackup(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const imported = JSON.parse(e.target.result);
+                if (imported.itinerary && imported.todos) {
+                    appData = imported;
+                    saveData();
+                    renderTodos();
+                    renderItinerary();
+                    showToast("הנתונים שוחזרו בהצלחה! ✓");
+                } else {
+                    alert("קובץ לא תקין.");
+                }
+            } catch (err) {
+                alert("שגיאה בקריאת הקובץ.");
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function resetData() {
+        if (confirm("האם את בטוחה שברצונך לאפס את כל ההערות והמשימות לברירת המחדל?")) {
+            localStorage.removeItem('thailand_itinerary_2027');
+            localStorage.removeItem('thailand_todos_2027');
+            appData = {
+                itinerary: JSON.parse(JSON.stringify(defaultItinerary)),
+                todos: JSON.parse(JSON.stringify(defaultTodos))
+            };
+            renderTodos();
+            renderItinerary();
+            showToast("הנתונים אופסו ✓");
+        }
+    }
+
+    // אתחול ראשוני
+    renderTodos();
+    renderItinerary();
+</script>
+
+</body>
+</html>
