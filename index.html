@@ -68,7 +68,7 @@
         }
 
         .container {
-            max-width: 1080px;
+            max-width: 1100px;
             margin: 0 auto;
             padding: 16px;
         }
@@ -119,6 +119,170 @@
             direction: ltr;
         }
 
+        /* כרטיסי טיסות */
+        .flights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 12px;
+        }
+
+        .flight-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .flight-card.intl {
+            background: #fdf2f8;
+            border-color: #f9a8d4;
+        }
+
+        .flight-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 6px;
+        }
+
+        .flight-code {
+            font-weight: 800;
+            font-size: 0.95rem;
+            background: #1e293b;
+            color: white;
+            padding: 3px 9px;
+            border-radius: 8px;
+            direction: ltr;
+        }
+
+        .flight-pnr {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: white;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .flight-route {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .flight-time {
+            font-size: 0.88rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .flight-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .live-btn {
+            display: inline-block;
+            text-align: center;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .live-btn:hover { background: #0369a1; }
+
+        /* מחשבון תקציב */
+        .rates-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .rates-bar input {
+            width: 70px;
+            padding: 5px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .budget-summary-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .budget-stat {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .budget-stat.total-ils {
+            background: #ecfdf5;
+            border-color: #6ee7b7;
+        }
+
+        .budget-stat-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px; }
+        .budget-stat-val { font-size: 1.1rem; font-weight: 800; color: #0f172a; direction: ltr; }
+
+        .budget-table-wrap { overflow-x: auto; }
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+        .budget-table th, .budget-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: right;
+        }
+        .budget-table th { background: #f8fafc; font-weight: 700; color: var(--text-muted); }
+        .budget-table input.inline-amount {
+            width: 95px;
+            padding: 5px 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-weight: 700;
+            direction: ltr;
+        }
+
+        .add-expense-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .add-expense-row input, .add-expense-row select {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
         /* כרטיס ריכוז מלונות */
         .quote-banner {
             background: #f0fdfa;
@@ -143,6 +307,19 @@
             font-weight: 600;
         }
 
+        .booking-btn {
+            display: inline-block;
+            margin-top: 8px;
+            background: #003580;
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        .booking-btn:hover { background: #00224f; }
+
         .hotels-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -155,10 +332,12 @@
             padding: 12px;
             background: #fafafa;
             font-size: 0.88rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .hotel-box.warning { border-color: #fca5a5; background: #fef2f2; }
-        .hotel-box.price-alert { border-color: #fcd34d; background: #fffbeb; }
         .hotel-dates { font-weight: 700; color: var(--primary-dark); font-size: 0.82rem; margin-bottom: 4px; }
         .hotel-name { font-weight: 700; font-size: 0.98rem; margin-bottom: 4px; }
         .hotel-detail { color: var(--text-muted); margin-bottom: 4px; }
@@ -265,18 +444,8 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .place-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            font-size: 0.85rem;
-        }
-
-        .place-list li {
-            margin-bottom: 8px;
-            line-height: 1.4;
-        }
-
+        .place-list { list-style: none; padding: 0; margin: 0; font-size: 0.85rem; }
+        .place-list li { margin-bottom: 8px; line-height: 1.4; }
         .map-link {
             display: inline-block;
             color: #0284c7;
@@ -375,7 +544,7 @@
 
 <header>
     <h1>🇹🇭 הטיול שלי לתאילנד</h1>
-    <p>25.2.2027 – 17.3.2027 | מסלול מלא, מלונות, המלצות וגיבוי</p>
+    <p>25.2.2027 – 17.3.2027 | טיסות בלייב, מלונות, תקציב וגיבוי</p>
     <div class="sync-pill" id="syncStatus">⏳ בודק חיבור ל-GitHub...</div>
 </header>
 
@@ -388,7 +557,7 @@
             <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;" onclick="loadFromGitHub(true)">🔄 רענן נתונים מ-GitHub</button>
         </div>
         <p style="font-size: 0.82rem; color: var(--text-muted); margin: 6px 0 0;">
-            הזיני פעם אחת את שם התיקייה ואת ה-Token שיצרת ב-GitHub. מרגע זה כל שינוי יישמר אוטומטית בענן ויופיע מכל מכשיר.
+            הזיני פעם אחת את שם התיקייה ואת ה-Token שיצרת ב-GitHub. כל שינוי יישמר אוטומטית בענן ויופיע מכל מכשיר.
         </p>
         <div class="github-inputs">
             <input type="text" id="ghRepo" placeholder="שם התיקייה ב-GitHub (למשל: thailand-trip)">
@@ -431,73 +600,226 @@
         </div>
     </div>
 
-    <!-- ריכוז מלונות והצעת מחיר -->
+    <!-- מרכז טיסות וסטטוס בלייב -->
     <div class="section-card">
         <div class="section-title">
-            <span>🏨 ריכוז מלונות וחבילות – המטייל תאילנד</span>
-            <span style="font-size: 0.85rem; color: var(--primary-dark); font-weight: 700;">סה״כ הצעה: 210,355 באט</span>
+            <span>✈️ הטיסות שלנו + בדיקת סטטוס בלייב</span>
+            <span style="font-size: 0.82rem; font-weight: normal; color: var(--text-muted);">נוסעים: רויטל סומינוב ועידן יצחקי</span>
+        </div>
+
+        <div class="flights-grid">
+            <!-- טיסה 1: אל על הלוך -->
+            <div class="flight-card intl">
+                <div>
+                    <div class="flight-top">
+                        <span class="flight-code">EL AL · LY81</span>
+                        <span class="flight-pnr">הזמנה: YJZ4J2</span>
+                    </div>
+                    <div class="flight-route">תל אביב (TLV) ➔ בנגקוק (BKK)</div>
+                    <div class="flight-time">25.2.2027 · 22:40 ➔ 14:50 (למחרת)</div>
+                    <div class="flight-meta">
+                        • טרמינל 3 (נתב"ג) · משך: 11:10 שעות<br>
+                        • מושבים: <strong>45D</strong> (עידן), <strong>45E</strong> (רויטל)<br>
+                        • כבודה: מזוודה 1 לכל נוסע (Economy Classic)
+                    </div>
+                </div>
+                <a href="https://www.flightaware.com/live/flight/ELY81" target="_blank" class="live-btn">📡 סטטוס טיסה בלייב (LY81)</a>
+            </div>
+
+            <!-- טיסה 2: אייר אסיה -->
+            <div class="flight-card">
+                <div>
+                    <div class="flight-top">
+                        <span class="flight-code">AirAsia · FD4102</span>
+                        <span class="flight-pnr">הזמנה: TFMSGW</span>
+                    </div>
+                    <div class="flight-route">בנגקוק (BKK) ➔ צ'אנג מאי (CNX)</div>
+                    <div class="flight-time">26.2.2027 · 18:50 ➔ 20:10</div>
+                    <div class="flight-meta">
+                        • שדה Suvarnabhumi ➔ טרמינל 2 בצ'אנג מאי (1:20 ש')<br>
+                        • מושבים: <strong>20D</strong> (עידן), <strong>20E</strong> (רויטל)<br>
+                        • כבודה ואוכל: 20 ק"ג מזוודה + 7 ק"ג טרולי + ארוחה לכל נוסע
+                    </div>
+                </div>
+                <a href="https://www.flightaware.com/live/flight/AIQ4102" target="_blank" class="live-btn">📡 סטטוס טיסה בלייב (FD4102)</a>
+            </div>
+
+            <!-- טיסה 3: בנגקוק איירווייז קוסמוי -->
+            <div class="flight-card">
+                <div>
+                    <div class="flight-top">
+                        <span class="flight-code">Bangkok Airways · PG242</span>
+                        <span class="flight-pnr">הזמנה: EPQJLI</span>
+                    </div>
+                    <div class="flight-route">צ'אנג מאי (CNX) ➔ קוסמוי (USM)</div>
+                    <div class="flight-time">4.3.2027 · 11:30 ➔ 13:15</div>
+                    <div class="flight-meta">
+                        • משך טיסה: 1:45 שעות (סגירת דלפק 40 דק' לפני)<br>
+                        • מושבים: <strong>02D</strong> (עידן), <strong>02E</strong> (רויטל)<br>
+                        • כבודה: 20 ק"ג מזוודה + 7 ק"ג טרולי לכל נוסע
+                    </div>
+                </div>
+                <a href="https://www.flightaware.com/live/flight/BKP242" target="_blank" class="live-btn">📡 סטטוס טיסה בלייב (PG242)</a>
+            </div>
+
+            <!-- טיסה 4: בנגקוק איירווייז קראבי -->
+            <div class="flight-card">
+                <div>
+                    <div class="flight-top">
+                        <span class="flight-code">Bangkok Airways · PG265</span>
+                        <span class="flight-pnr">הזמנה: EPV5D7</span>
+                    </div>
+                    <div class="flight-route">קוסמוי (USM) ➔ קראבי (KBV)</div>
+                    <div class="flight-time">9.3.2027 · 12:25 ➔ 13:15</div>
+                    <div class="flight-meta">
+                        • משך טיסה: 50 דקות (סגירת דלפק 40 דק' לפני)<br>
+                        • מושבים: <strong>06C</strong> (עידן), <strong>06D</strong> (רויטל)<br>
+                        • כבודה: 20 ק"ג מזוודה + 7 ק"ג טרולי לכל נוסע
+                    </div>
+                </div>
+                <a href="https://www.flightaware.com/live/flight/BKP265" target="_blank" class="live-btn">📡 סטטוס טיסה בלייב (PG265)</a>
+            </div>
+
+            <!-- טיסה 5: אל על חזור -->
+            <div class="flight-card intl">
+                <div>
+                    <div class="flight-top">
+                        <span class="flight-code">EL AL · LY88</span>
+                        <span class="flight-pnr">הזמנה: YJZ4J2</span>
+                    </div>
+                    <div class="flight-route">פוקט (HKT) ➔ תל אביב (TLV)</div>
+                    <div class="flight-time">17.3.2027 · 14:30 ➔ 20:40</div>
+                    <div class="flight-meta">
+                        • טרמינל I בפוקט ➔ טרמינל 3 בנתב"ג (11:10 ש')<br>
+                        • מושבים: <strong>31E</strong> (עידן), <strong>31D</strong> (רויטל)<br>
+                        • כבודה: מזוודה 1 לכל נוסע + EL AL Protect מאושר
+                    </div>
+                </div>
+                <a href="https://www.flightaware.com/live/flight/ELY88" target="_blank" class="live-btn">📡 סטטוס טיסה בלייב (LY88)</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ריכוז מלונות וקישורים ישירים לבוקינג -->
+    <div class="section-card">
+        <div class="section-title">
+            <span>🏨 ריכוז מלונות – קישורים ישירים ל-Booking והצעת הסוכן</span>
         </div>
 
         <div class="quote-banner">
             <div>
-                <strong>הצעת מחיר מעודכנת מהסוכן (המטייל תאילנד)</strong>
-                <div style="font-size: 0.82rem; color: var(--text-muted);">כולל קישור ישיר להצעה במערכת הסוכן</div>
+                <strong>הצעת מחיר מהסוכן ("המטייל תאילנד")</strong>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">צפייה בהצעה המרוכזת במערכת הסוכן</div>
             </div>
-            <a href="https://btc-thai.com/offer/iw/quote?q=5e1808f349331c4ba3eeaa3819a7cc9a0276f138f18830e16eda3436134d427b" target="_blank" class="quote-link-btn">🔗 פתיחת הצעת המחיר</a>
+            <a href="https://btc-thai.com/offer/iw/quote?q=5e1808f349331c4ba3eeaa3819a7cc9a0276f138f18830e16eda3436134d427b" target="_blank" class="quote-link-btn">🔗 הצעת המחיר של הסוכן</a>
         </div>
 
         <div class="hotels-grid">
             <div class="hotel-box">
-                <div class="hotel-dates">26.2 – 27.2 (לילה 1) | צ'אנג מאי</div>
-                <div class="hotel-name">Dusit Princess Chiang Mai</div>
-                <div class="hotel-detail">סוג חדר: Deluxe 32 sq. m</div>
-                <div class="hotel-price">מחיר: 3,750 באט</div>
+                <div>
+                    <div class="hotel-dates">26.2–27.2 (לילה 1) + 1.3–4.3 (3 לילות) | צ'אנג מאי</div>
+                    <div class="hotel-name">Dusit Princess Chiang Mai</div>
+                    <div class="hotel-detail">סוג חדר: Deluxe 32 sq. m</div>
+                    <div class="hotel-price">הצעת סוכן: 3,750 + 11,250 באט</div>
+                </div>
+                <a href="https://www.booking.com/Share-ZxycLG" target="_blank" class="booking-btn">🟦 פתח מלון ב-Booking.com</a>
             </div>
 
             <div class="hotel-box">
-                <div class="hotel-dates">27.2 – 1.3 (2 לילות / 3 ימים) | צ'אנג מאי ופאי</div>
-                <div class="hotel-name">טיול מצ'אנג מאי לפאי – רד בריק</div>
-                <div class="hotel-detail">לינה בפאי: Diamond De Pai (או דומה)</div>
-                <div class="hotel-price">מחיר חבילה: 13,800 באט</div>
-            </div>
-
-            <div class="hotel-box price-alert">
-                <div class="hotel-dates">1.3 – 4.3 (3 לילות) | צ'אנג מאי</div>
-                <div class="hotel-name">Dusit Princess Chiang Mai</div>
-                <div class="hotel-detail">סוג חדר: Deluxe 32 sq. m</div>
-                <div class="hotel-price">הצעת סוכן: 11,250 באט</div>
-                <div class="hotel-alert-tag">💰 <strong>השוואת מחיר:</strong> בבוקינג 10,191.57 באט לאותו חדר – ביקשנו להוריד מחיר.</div>
+                <div>
+                    <div class="hotel-dates">27.2 – 1.3 (2 לילות / 3 ימים) | צ'אנג מאי ופאי</div>
+                    <div class="hotel-name">טיול מצ'אנג מאי לפאי – רד בריק</div>
+                    <div class="hotel-detail">לינה בפאי: Diamond De Pai (או דומה)</div>
+                    <div class="hotel-price">מחיר חבילה: 13,800 באט</div>
+                </div>
             </div>
 
             <div class="hotel-box">
-                <div class="hotel-dates">4.3 – 9.3 (5 לילות) | קוסמוי</div>
-                <div class="hotel-name">SALA Samui Chaweng Beach Resort</div>
-                <div class="hotel-detail">סוג חדר: Oceanfront Balcony Pool Suite (66 sq m)</div>
-                <div class="hotel-price">מחיר: 115,955 באט</div>
+                <div>
+                    <div class="hotel-dates">4.3 – 9.3 (5 לילות) | קוסמוי</div>
+                    <div class="hotel-name">SALA Samui Chaweng Beach Resort</div>
+                    <div class="hotel-detail">סוג חדר: Oceanfront Balcony Pool Suite (66 sq m)</div>
+                    <div class="hotel-price">הצעת סוכן: 115,955 באט</div>
+                </div>
+                <a href="https://www.booking.com/Share-njaVUrR" target="_blank" class="booking-btn">🟦 פתח מלון ב-Booking.com</a>
             </div>
 
             <div class="hotel-box warning">
-                <div class="hotel-dates">9.3 – 13.3 (4 לילות) | קראבי</div>
-                <div class="hotel-name">HOTEL ADAM KRABI</div>
-                <div class="hotel-detail">סוג חדר: Deluxe Pool Suite Garden View (55 sq.m)</div>
-                <div class="hotel-price">הצעת סוכן: 39,600 באט (בוקינג: 37,259.96 באט)</div>
-                <div class="hotel-alert-tag">⚠️ <strong>אזהרת סוכן:</strong> תחזוקה וניקיון ירודים והמון תלונות (כמו מלון פנאן) – מומלץ להחליף מלון.</div>
+                <div>
+                    <div class="hotel-dates">9.3 – 13.3 (4 לילות) | קראבי</div>
+                    <div class="hotel-name">HOTEL ADAM KRABI</div>
+                    <div class="hotel-detail">סוג חדר: Deluxe Pool Suite Garden View (55 sq.m)</div>
+                    <div class="hotel-price">הצעת סוכן: 39,600 באט</div>
+                    <div class="hotel-alert-tag">⚠️ <strong>אזהרת סוכן:</strong> תחזוקה וניקיון ירודים והמון תלונות (כמו מלון פנאן) – מומלץ להחליף מלון.</div>
+                </div>
+                <a href="https://www.booking.com/Share-xIna26" target="_blank" class="booking-btn">🟦 פתח מלון ב-Booking.com</a>
             </div>
 
             <div class="hotel-box warning">
-                <div class="hotel-dates">13.3 – 17.3 (4 לילות) | פוקט</div>
-                <div class="hotel-name">Four Points by Sheraton Patong Beach</div>
-                <div class="hotel-detail">סוג חדר: Standard Room 27 sqm</div>
-                <div class="hotel-price">מחיר: 26,000 באט</div>
-                <div class="hotel-alert-tag">⚠️ <strong>הערת סוכן:</strong> החדרים ההתחלתיים (Standard) ללא חלון או מרפסת – לבדוק שדרוג חדר בהצעה.</div>
+                <div>
+                    <div class="hotel-dates">13.3 – 17.3 (4 לילות) | פוקט</div>
+                    <div class="hotel-name">Four Points by Sheraton Patong Beach</div>
+                    <div class="hotel-detail">סוג חדר: Standard Room 27 sqm</div>
+                    <div class="hotel-price">הצעת סוכן: 26,000 באט</div>
+                    <div class="hotel-alert-tag">⚠️ <strong>הערת סוכן:</strong> החדרים ההתחלתיים (Standard) ללא חלון או מרפסת – לבדוק שדרוג חדר בהצעה.</div>
+                </div>
+                <a href="https://www.booking.com/Share-PPwPDXg" target="_blank" class="booking-btn">🟦 פתח מלון ב-Booking.com</a>
             </div>
+        </div>
+    </div>
+
+    <!-- ניהול תקציב רב-מטבעי -->
+    <div class="section-card">
+        <div class="section-title">
+            <span>💰 ניהול תקציב הטיול (במטבע המקורי + שווי משוער בש״ח)</span>
+        </div>
+
+        <div class="rates-bar">
+            <span><strong>שערי המרה לחישוב כללי (ניתנים לעדכון):</strong></span>
+            <label>1 דולר ($) = <input type="number" step="0.01" id="rateUsd" onchange="updateRates()"> ₪</label>
+            <label>100 באט (THB) = <input type="number" step="0.1" id="rateThb100" onchange="updateRates()"> ₪</label>
+        </div>
+
+        <div class="budget-summary-boxes" id="budgetSummary"></div>
+
+        <div class="budget-table-wrap">
+            <table class="budget-table">
+                <thead>
+                    <tr>
+                        <th>סעיף / פירוט</th>
+                        <th>קטגוריה</th>
+                        <th>סכום במטבע מקור</th>
+                        <th>מטבע</th>
+                        <th>שווי בערך בש״ח</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="budgetTableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="add-expense-row">
+            <input type="text" id="expTitle" placeholder="הוספת הוצאה (למשל: אטרקציה / הסעה)..." style="flex: 2; min-width: 180px;">
+            <select id="expCat">
+                <option value="אטרקציות">אטרקציות</option>
+                <option value="מלונות">מלונות</option>
+                <option value="טיסות">טיסות</option>
+                <option value="הסעות ושונות">הסעות ושונות</option>
+            </select>
+            <input type="number" id="expAmount" placeholder="סכום" style="width: 100px;">
+            <select id="expCurrency">
+                <option value="THB">באט (THB)</option>
+                <option value="USD">דולר ($)</option>
+                <option value="ILS">שקל (₪)</option>
+            </select>
+            <button class="btn" onclick="addExpense()">+ הוסף לתקציב</button>
         </div>
     </div>
 
     <!-- מדריך מקומות, מסעדות ושווקים מהדוקס -->
     <div class="section-card">
         <div class="section-title">
-            <span>📍 המלצות, מסעדות, שווקים וספא (מהמסמך שלך)</span>
+            <span>📍 המלצות, מסעדות, שווקים וספא</span>
             <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">לחיצה פותחת ניווט ב-Google Maps</span>
         </div>
         <div class="places-grid">
@@ -586,37 +908,51 @@
     const GITHUB_OWNER = "revitalshuminov-commits";
     const DATA_FILE_PATH = "trip-data.json";
 
+    const defaultRates = { usdToIls: 3.65, thb100ToIls: 10.6 };
+
+    const defaultExpenses = [
+        { id: 1, title: "טיסות בינלאומיות אל על (LY81 + LY88) + EL AL Protect (זוג)", category: "טיסות", amount: 3486.06, currency: "USD" },
+        { id: 2, title: "טיסת פנים בנגקוק ➔ צ'אנג מאי (AirAsia FD4102 - זוג)", category: "טיסות", amount: 0, currency: "THB" },
+        { id: 3, title: "טיסת פנים צ'אנג מאי ➔ קוסמוי (Bangkok Airways PG242 - זוג)", category: "טיסות", amount: 19160, currency: "THB" },
+        { id: 4, title: "טיסת פנים קוסמוי ➔ קראבי (Bangkok Airways PG265 - זוג)", category: "טיסות", amount: 9400, currency: "THB" },
+        { id: 5, title: "Dusit Princess Chiang Mai (לילה 1: 26.2–27.2)", category: "מלונות", amount: 3750, currency: "THB" },
+        { id: 6, title: "טיול 3 ימים לפאי – רד בריק (27.2–1.3)", category: "אטרקציות", amount: 13800, currency: "THB" },
+        { id: 7, title: "Dusit Princess Chiang Mai (3 לילות: 1.3–4.3)", category: "מלונות", amount: 11250, currency: "THB" },
+        { id: 8, title: "SALA Samui Chaweng Beach Resort (5 לילות: 4.3–9.3)", category: "מלונות", amount: 115955, currency: "THB" },
+        { id: 9, title: "מלון בקראבי (4 לילות: 9.3–13.3)", category: "מלונות", amount: 39600, currency: "THB" },
+        { id: 10, title: "Four Points by Sheraton Patong (4 לילות: 13.3–17.3)", category: "מלונות", amount: 26000, currency: "THB" }
+    ];
+
     const defaultItinerary = [
-        { id: 1, week: 0, dayOfWeek: 4, date: "25.2.27", dayName: "יום חמישי", location: "ישראל ✈️ בנגקוק", shortLoc: "ישראל - בנגקוק", category: "flight", activity: "יום טיסה בלבד", notes: "✈️ המראה מישראל לכיוון בנגקוק." },
-        { id: 2, week: 0, dayOfWeek: 5, date: "26.2.27", dayName: "יום שישי", location: "בנגקוק ✈️ צ'אנג מאי", shortLoc: "בנגקוק - צ'אנג מאי", category: "transit", activity: "יום 1: קונקשן בבנגקוק + הגעה למלון בצ'אנג מאי", notes: "🏨 מלון (26.2–27.2): Dusit Princess Chiang Mai (Deluxe 32 sq. m | 3,750 באט)\n💵 להמיר כסף מדולר לבאט בשדה בבנגקוק + לבדוק זמן המתנה ואיך מגיעים למלון (לברר אם יש איסוף מרד בריק).\n🦟 לקנות ספריי נגד יתושים בצ'אנג מאי.\n🌙 בערב: סיבוב ב-Chiang Mai Night Bazaar." },
-        { id: 3, week: 0, dayOfWeek: 6, date: "27.2.27", dayName: "יום שבת", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי / פאי", category: "chiangmai", activity: "יום 2: טיול לפאי – יום 1 (רד בריק)", notes: "🚐 איסוף מהמלון: 09:15–09:30 (חבילת 3 ימים רד בריק – 13,800 באט).\n• אומגות עם חברת Phoenix (8 תחנות בסטנדרט אירופאי).\n• Bua Thong Sticky Waterfall (מפל אבן גיר שניתן לטפס עליו).\n• World War II Memorial Bridge (גשר ברזל בכניסה לפאי).\n🏨 לינה: Diamond De Pai (או דומה) + טיול ערב עצמאי בעיירה פאי.\n❓ לברר מול רד בריק: חוות סחלבים, נמרים, והנהג קני." },
+        { id: 1, week: 0, dayOfWeek: 4, date: "25.2.27", dayName: "יום חמישי", location: "ישראל ✈️ בנגקוק", shortLoc: "ישראל - בנגקוק", category: "flight", activity: "טיסת אל על LY81 לבנגקוק (22:40)", notes: "✈️ המראה מנתב\"ג טרמינל 3 בשעה 22:40 (טיסה LY81, קוד הזמנה YJZ4J2).\n💺 מושבים: 45D (עידן), 45E (רויטל)." },
+        { id: 2, week: 0, dayOfWeek: 5, date: "26.2.27", dayName: "יום שישי", location: "בנגקוק ✈️ צ'אנג מאי", shortLoc: "בנגקוק - צ'אנג מאי", category: "transit", activity: "נחיתה בבנגקוק (14:50) + טיסה לצ'אנג מאי (18:50)", notes: "✈️ נחיתה בבנגקוק 14:50 | המשך ב-18:50 בטיסת AirAsia FD4102 (קוד הזמנה TFMSGW, מושבים 20D/20E) -> נחיתה 20:10 בטרמינל 2.\n🏨 מלון (26.2–27.2): Dusit Princess Chiang Mai (Deluxe 32 sq. m | 3,750 באט).\n💵 להמיר כסף מדולר לבאט בשדה בבנגקוק + לקנות ספריי נגד יתושים.\n🌙 בערב: סיבוב ב-Chiang Mai Night Bazaar." },
+        { id: 3, week: 0, dayOfWeek: 6, date: "27.2.27", dayName: "יום שבת", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי / פאי", category: "chiangmai", activity: "טיול 3 ימים לפאי – יום 1 (רד בריק)", notes: "🚐 איסוף מהמלון: 09:15–09:30 (חבילת 3 ימים רד בריק – 13,800 באט).\n• אומגות עם חברת Phoenix (8 תחנות בסטנדרט אירופאי).\n• Bua Thong Sticky Waterfall (מפל אבן גיר שניתן לטפס עליו).\n• World War II Memorial Bridge (גשר ברזל בכניסה לפאי).\n🏨 לינה: Diamond De Pai (או דומה) + טיול ערב עצמאי בעיירה פאי." },
         
-        { id: 4, week: 1, dayOfWeek: 0, date: "28.2.27", dayName: "יום ראשון", location: "צ'אנג מאי / פאי", shortLoc: "פאי (רד בריק)", category: "chiangmai", activity: "יום 3: טיול לפאי – יום 2", notes: "• Wat Phra That Mae Yen – מקדש הבודהה הלבן בפאי.\n• Yunnan Village (הכפר הסיני) – טעימות תה + חץ וקשת.\n• Off Road – נסיעת שטח בפאי.\n• Buddha Bamboo Bridge – גשר במבוק 800 מטר מעל שדות אורז (תמונה על רשת).\n• Pai Grand Canyon + מעיינות חמים (Hot Spring in Pai).\n🏨 לינה: Diamond De Pai + ערב חופשי בפאי." },
-        { id: 5, week: 1, dayOfWeek: 1, date: "1.3.27", dayName: "יום שני", location: "צ'אנג מאי / פאי", shortLoc: "חזרה לצ'אנג מאי", category: "chiangmai", activity: "יום 4: טיול לפאי – יום 3 + חזרה לצ'אנג מאי", notes: "• בית קפה עם נוף בדרך לצ'אנג מאי.\n• חווה לטיפול בפילים (האכלה ורחיצה בנהר Mae Taeng) + רפטינג מים לבנים.\n• Long Neck Village (שבט ארוכות הצוואר).\n🏨 צ'ק אין (1.3–4.3): Dusit Princess Chiang Mai (Deluxe | 11,250 באט / בוקינג 10,191.57 באט).\n🛍️ ערב: שוק Phaploen Market (כיסוי דרכון) + ספא." },
-        { id: 6, week: 1, dayOfWeek: 2, date: "2.3.27", dayName: "יום שלישי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "יום 5: אומגות קינג קונג (King Kong Zipline)", notes: "🌴 יום אומגות בקינג קונג (נופים מטורפים! בתאל סגרה דרך קני המדריך של פאי).\n🏨 לינה: Dusit Princess Chiang Mai.\n🌙 ערב: שוק לילה + מסאז' + 7/11." },
-        { id: 7, week: 1, dayOfWeek: 3, date: "3.3.27", dayName: "יום רביעי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "יום 6: סדנת בישול + אגרוף תאילנדי", notes: "🍳 סדנת בישול: Asia Scenic @ Farm (https://www.asiascenic.com/).\n🥊 ערב: מופע האבקות ב-Loi Kroh Boxing Stadium + שוק Thai Boxing + מסאז'.\n🏨 לינה: Dusit Princess Chiang Mai." },
-        { id: 8, week: 1, dayOfWeek: 4, date: "4.3.27", dayName: "יום חמישי", location: "צ'אנג מאי ✈️ קוסמוי", shortLoc: "צ'אנג מאי - קוסמוי", category: "transit", activity: "יום 7: טיסה מצ'אנג מאי לקוסמוי", notes: "🏨 צ'ק אין קוסמוי (4.3–9.3): SALA Samui Chaweng Beach Resort\n🛏️ חדר: Oceanfront Balcony Pool Suite (66 sq m) | מחיר: 115,955 באט.\n🌙 ערב: סיבוב בשוק של קוסמוי." },
-        { id: 9, week: 1, dayOfWeek: 5, date: "5.3.27", dayName: "יום שישי", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "יום 8: טיול אופנוע ים + אי החזירים / יום חוף", notes: "🚤 טיול אופנוע ים / אי החזירים דרך חברה ישראלית ('חן תאילנד' – לסגור יומיים מראש בוואטסאפ).\n🏖️ קיאק של המלון, בריכה בחדר, מסאז' על החוף ב-Rose Sand, לאכול תירס ופירות מנגוסטין.\n🌙 ערב: שוק הדייגים Fisherman's Village (Bophut Beach) – לוודא ימי פעילות." },
-        { id: 10, week: 1, dayOfWeek: 6, date: "6.3.27", dayName: "יום שבת", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "יום 9: מופע אש Coco Tam's", notes: "🔥 ערב במסעדת/בר חוף Coco Tam's – מופע אש (לברר שעות וימי פעילות מדויקים + לבדוק באקסל של בתאל).\n🏨 לינה: SALA Samui Chaweng Beach Resort." },
+        { id: 4, week: 1, dayOfWeek: 0, date: "28.2.27", dayName: "יום ראשון", location: "צ'אנג מאי / פאי", shortLoc: "פאי (רד בריק)", category: "chiangmai", activity: "טיול 3 ימים לפאי – יום 2", notes: "• Wat Phra That Mae Yen – מקדש הבודהה הלבן בפאי.\n• Yunnan Village (הכפר הסיני) – טעימות תה + חץ וקשת.\n• Off Road – נסיעת שטח בפאי.\n• Buddha Bamboo Bridge – גשר במבוק 800 מטר מעל שדות אורז.\n• Pai Grand Canyon + מעיינות חמים (Hot Spring in Pai).\n🏨 לינה: Diamond De Pai + ערב חופשי בפאי." },
+        { id: 5, week: 1, dayOfWeek: 1, date: "1.3.27", dayName: "יום שני", location: "צ'אנג מאי / פאי", shortLoc: "חזרה לצ'אנג מאי", category: "chiangmai", activity: "טיול 3 ימים לפאי – יום 3 + חזרה לצ'אנג מאי", notes: "• בית קפה עם נוף בדרך לצ'אנג מאי.\n• חווה לטיפול בפילים (האכלה ורחיצה בנהר Mae Taeng) + רפטינג מים לבנים.\n• Long Neck Village (שבט ארוכות הצוואר).\n🏨 צ'ק אין (1.3–4.3): Dusit Princess Chiang Mai (Deluxe | 11,250 באט).\n🛍️ ערב: שוק Phaploen Market (כיסוי דרכון) + ספא." },
+        { id: 6, week: 1, dayOfWeek: 2, date: "2.3.27", dayName: "יום שלישי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "אומגות קינג קונג (King Kong Zipline)", notes: "🌴 יום אומגות בקינג קונג (נופים מטורפים! בתאל סגרה דרך קני המדריך של פאי).\n🏨 לינה: Dusit Princess Chiang Mai.\n🌙 ערב: שוק לילה + מסאז' + 7/11." },
+        { id: 7, week: 1, dayOfWeek: 3, date: "3.3.27", dayName: "יום רביעי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "סדנת בישול + אגרוף תאילנדי", notes: "🍳 סדנת בישול: Asia Scenic @ Farm (https://www.asiascenic.com/).\n🥊 ערב: מופע האבקות ב-Loi Kroh Boxing Stadium + שוק Thai Boxing + מסאז'.\n🏨 לינה: Dusit Princess Chiang Mai." },
+        { id: 8, week: 1, dayOfWeek: 4, date: "4.3.27", dayName: "יום חמישי", location: "צ'אנג מאי ✈️ קוסמוי", shortLoc: "צ'אנג מאי - קוסמוי", category: "transit", activity: "טיסה לקוסמוי PG242 (11:30 ➔ 13:15)", notes: "✈️ טיסת Bangkok Airways PG242 (קוד הזמנה EPQJLI, מושבים 02D/02E) – המראה 11:30, נחיתה 13:15.\n🏨 צ'ק אין קוסמוי (4.3–9.3): SALA Samui Chaweng Beach Resort (Oceanfront Balcony Pool Suite | 115,955 באט).\n🌙 ערב: סיבוב בשוק של קוסמוי." },
+        { id: 9, week: 1, dayOfWeek: 5, date: "5.3.27", dayName: "יום שישי", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "אופנוע ים + אי החזירים / יום חוף", notes: "🚤 טיול אופנוע ים / אי החזירים דרך חברה ישראלית ('חן תאילנד' – לסגור יומיים מראש בוואטסאפ).\n🏖️ קיאק של המלון, בריכה בחדר, מסאז' על החוף ב-Rose Sand, תירס ופירות מנגוסטין.\n🌙 ערב: שוק הדייגים Fisherman's Village (Bophut Beach) – לוודא ימי פעילות." },
+        { id: 10, week: 1, dayOfWeek: 6, date: "6.3.27", dayName: "יום שבת", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "מופע אש Coco Tam's", notes: "🔥 ערב במסעדת/בר חוף Coco Tam's – מופע אש (לברר שעות וימי פעילות מדויקים).\n🏨 לינה: SALA Samui Chaweng Beach Resort." },
         
-        { id: 11, week: 2, dayOfWeek: 0, date: "7.3.27", dayName: "יום ראשון", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "יום 10: טיול טרקטורונים (Samui Jungle X Quad)", notes: "🏍️ טיול טרקטורונים מהרחוב (Samui Jungle X Quad).\n💆‍♀️ מסאז' מתנה במלון + צמות בשיער + שוק.\n🏨 לינה: SALA Samui Chaweng Beach Resort." },
-        { id: 12, week: 2, dayOfWeek: 1, date: "8.3.27", dayName: "יום שני", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "יום 11: מלון, חוף ותצפית Jungle Club", notes: "🌅 תצפית יפה ב-Jungle Club (בית קפה עם נוף מושלם – להגיע לפני השקיעה).\n💆‍♀️ מסאז' + שוק.\n🏨 לינה: SALA Samui Chaweng Beach Resort." },
-        { id: 13, week: 2, dayOfWeek: 2, date: "9.3.27", dayName: "יום שלישי", location: "קוסמוי ✈️ קראבי", shortLoc: "קוסמוי - קראבי", category: "transit", activity: "יום 12: טיסה מקוסמוי לקראבי", notes: "🏨 צ'ק אין קראבי (9.3–13.3): HOTEL ADAM KRABI (55 sq.m | 39,600 באט / בוקינג 37,259.96 באט).\n⚠️ אזהרת סוכן: תחזוקה וניקיון ירודים והמון תלונות (כמו פנאן) – לשקול להחליף מלון!\n🌙 ערב: שוק לילה Ao Nang Landmark Night Market (כולל מופע אש קטן)." },
-        { id: 14, week: 2, dayOfWeek: 3, date: "10.3.27", dayName: "יום רביעי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום 13: טיול יום לריילי ביץ' (Railay Beach)", notes: "⛵ הגעה לריילי ביץ' בסירה.\n🍽️ לאכול במסעדת Reeve Beach Club (יש שם מופע אש נחמד)." },
-        { id: 15, week: 2, dayOfWeek: 4, date: "11.3.27", dayName: "יום חמישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום 14: הפלגה לאי הונג (Hong Island) דרך Klook", notes: "🏝️ טיול יום לאי הונג דרך Klook.\n💆‍♀️ אחרי השייט: מסאז' מומלץ ב-Sankara." },
-        { id: 16, week: 2, dayOfWeek: 5, date: "12.3.27", dayName: "יום שישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום 15: יום מנוחה במלון", notes: "🥥 יום רגוע במלון (לפנק באסאי / בריכה)." },
-        { id: 17, week: 2, dayOfWeek: 6, date: "13.3.27", dayName: "יום שבת", location: "קראבי ➡️ פוקט", shortLoc: "קראבי - פוקט", category: "transit", activity: "יום 16: יום טיול ומעבר מקראבי לפוקט (נהג סם)", notes: "🚗 נסיעת יום טיול מקראבי לפוקט (לברר מספר מבתאל / לחפש נהג סם):\n1. מערת הנטיפים Tham Phung Chang\n2. מערת מקדש הקופים Suwan Khuha Cave (עם חלוק אדום)\n3. תצפית Samet Nangshe\n4. בית קפה Ma Doo Bua בפוקט (עלי לוטוס ענקיים וצילומי רחפן – לברר שעת הגעה ושריון מקום).\n🏨 צ'ק אין פוקט (13.3–17.3): Four Points By Marriott Patong Beach (26,000 באט – לבדוק שדרוג מחדר ללא חלון!).\n🍽️ ערב: מסעדת דגים Savoey Seafood + שוק Patong Beach." },
+        { id: 11, week: 2, dayOfWeek: 0, date: "7.3.27", dayName: "יום ראשון", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "טיול טרקטורונים (Samui Jungle X Quad)", notes: "🏍️ טיול טרקטורונים מהרחוב (Samui Jungle X Quad).\n💆‍♀️ מסאז' מתנה במלון + צמות בשיער + שוק.\n🏨 לינה: SALA Samui Chaweng Beach Resort." },
+        { id: 12, week: 2, dayOfWeek: 1, date: "8.3.27", dayName: "יום שני", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "מלון, חוף ותצפית Jungle Club", notes: "🌅 תצפית יפה ב-Jungle Club (בית קפה עם נוף מושלם – להגיע לפני השקיעה).\n💆‍♀️ מסאז' + שוק.\n🏨 לינה: SALA Samui Chaweng Beach Resort." },
+        { id: 13, week: 2, dayOfWeek: 2, date: "9.3.27", dayName: "יום שלישי", location: "קוסמוי ✈️ קראבי", shortLoc: "קוסמוי - קראבי", category: "transit", activity: "טיסה לקראבי PG265 (12:25 ➔ 13:15)", notes: "✈️ טיסת Bangkok Airways PG265 (קוד הזמנה EPV5D7, מושבים 06C/06D) – המראה 12:25, נחיתה 13:15.\n🏨 צ'ק אין קראבי (9.3–13.3): HOTEL ADAM KRABI (39,600 באט – לבדוק החלפה בעקבות אזהרת הסוכן).\n🌙 ערב: שוק לילה Ao Nang Landmark Night Market (כולל מופע אש קטן)." },
+        { id: 14, week: 2, dayOfWeek: 3, date: "10.3.27", dayName: "יום רביעי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "טיול יום לריילי ביץ' (Railay Beach)", notes: "⛵ הגעה לריילי ביץ' בסירה.\n🍽️ לאכול במסעדת Reeve Beach Club (יש שם מופע אש נחמד)." },
+        { id: 15, week: 2, dayOfWeek: 4, date: "11.3.27", dayName: "יום חמישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "הפלגה לאי הונג (Hong Island) דרך Klook", notes: "🏝️ טיול יום לאי הונג דרך Klook.\n💆‍♀️ אחרי השייט: מסאז' מומלץ ב-Sankara." },
+        { id: 16, week: 2, dayOfWeek: 5, date: "12.3.27", dayName: "יום שישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום מנוחה במלון", notes: "🥥 יום רגוע במלון (אסאי / בריכה)." },
+        { id: 17, week: 2, dayOfWeek: 6, date: "13.3.27", dayName: "יום שבת", location: "קראבי ➡️ פוקט", shortLoc: "קראבי - פוקט", category: "transit", activity: "יום טיול ומעבר מקראבי לפוקט (נהג סם)", notes: "🚗 נסיעת יום טיול מקראבי לפוקט (נהג סם – לקחת מספר מבתאל):\n1. מערת הנטיפים Tham Phung Chang\n2. מערת מקדש הקופים Suwan Khuha Cave (עם חלוק אדום)\n3. תצפית Samet Nangshe\n4. בית קפה Ma Doo Bua בפוקט (עלי לוטוס ענקיים וצילומי רחפן – לברר שעת הגעה ושריון מקום).\n🏨 צ'ק אין פוקט (13.3–17.3): Four Points By Marriott Patong Beach (26,000 באט).\n🍽️ ערב: מסעדת דגים Savoey Seafood + שוק Patong Beach." },
         
-        { id: 18, week: 3, dayOfWeek: 0, date: "14.3.27", dayName: "יום ראשון", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום 17: טיול 4 האיים (ג'יימס בונד) דרך Klook", notes: "🚤 הפלגה ל-4 האיים / ג'יימס בונד דרך Klook (לברר מול מי בתאל סגרה; להשוות מול 7 האיים לקופיפי).\n🍽️ ערב: Savoey Seafood Restaurant." },
-        { id: 19, week: 3, dayOfWeek: 1, date: "15.3.27", dayName: "יום שני", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום 18: חופים, קפה ושווקי לילה בפוקט", notes: "🏖️ Patong Beach + שייקים בחוף + חוף אי פילים (מונית יורדת לחוף עם לבבות לצילומים).\n☕ בית קפה Aungku Craft & Cafe (עיצוב ורדים לצילומים) + סושי טעים ב-Sushibox Patong.\n🛍️ קניון סנטרל + שווקי לילה: Chillva Market ו-Naka Market (פאד תאי!)." },
-        { id: 20, week: 3, dayOfWeek: 2, date: "16.3.27", dayName: "יום שלישי", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום 19: יום ספא מפנק + מנוחה (יום אחרון מלא)", notes: "💆‍♀️ יום ספא ב-Phumontra Phuket (הסניף הגדול – לקבוע מקום מראש! עלה ~200 ₪ לאדם: שעתיים אבנים חמות + מסכת קולגן).\n🏨 מנוחה והתארגנות לטיסה." },
-        { id: 21, week: 3, dayOfWeek: 3, date: "17.3.27", dayName: "יום רביעי", location: "פוקט ✈️ ישראל", shortLoc: "פוקט - ישראל", category: "flight", activity: "יום 20: טיסה חזרה מפוקט לישראל", notes: "✈️ צ'ק אאוט מ-Four Points Patong, הגעה לשדה התעופה וטיסה בצהריים חזרה לארץ." }
+        { id: 18, week: 3, dayOfWeek: 0, date: "14.3.27", dayName: "יום ראשון", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "טיול 4 האיים (ג'יימס בונד) דרך Klook", notes: "🚤 הפלגה ל-4 האיים / ג'יימס בונד דרך Klook (לברר מול מי בתאל סגרה).\n🍽️ ערב: Savoey Seafood Restaurant." },
+        { id: 19, week: 3, dayOfWeek: 1, date: "15.3.27", dayName: "יום שני", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "חופים, קפה ושווקי לילה בפוקט", notes: "🏖️ Patong Beach + שייקים בחוף + חוף אי פילים (מונית יורדת לחוף עם לבבות לצילומים).\n☕ בית קפה Aungku Craft & Cafe (עיצוב ורדים לצילומים) + סושי ב-Sushibox Patong.\n🛍️ קניון סנטרל + שווקי לילה: Chillva Market ו-Naka Market (פאד תאי!)." },
+        { id: 20, week: 3, dayOfWeek: 2, date: "16.3.27", dayName: "יום שלישי", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום ספא מפנק + מנוחה (יום אחרון מלא)", notes: "💆‍♀️ יום ספא ב-Phumontra Phuket (הסניף הגדול – לקבוע מקום מראש! עלה ~200 ₪ לאדם: שעתיים אבנים חמות + מסכת קולגן).\n🏨 מנוחה והתארגנות לטיסה." },
+        { id: 21, week: 3, dayOfWeek: 3, date: "17.3.27", dayName: "יום רביעי", location: "פוקט ✈️ ישראל", shortLoc: "פוקט - ישראל", category: "flight", activity: "טיסת אל על LY88 לישראל (14:30 ➔ 20:40)", notes: "✈️ צ'ק אאוט מ-Four Points Patong, הגעה לשדה התעופה בפוקט (טרמינל I).\n• טיסת אל על LY88 (קוד הזמנה YJZ4J2, מושבים 31E עידן / 31D רויטל) – המראה 14:30, נחיתה בנתב\"ג טרמינל 3 ב-20:40." }
     ];
 
     const defaultTodos = [
         { id: 201, text: "⚠️ דחוף קראבי (9.3–13.3): הסוכן מזהיר ש-HOTEL ADAM KRABI ברמת תחזוקה וניקיון ירודה (כמו פנאן) – להחליף מלון!", done: false },
         { id: 202, text: "⚠️ פוקט (13.3–17.3): לבדוק בהצעה את שדרוג החדר ב-Four Points Patong (החדר הרגיל ללא חלון/מרפסת)", done: false },
-        { id: 203, text: "💰 לוודא מול הסוכן השוואת מחיר בוקינג ל-Dusit Princess Chiang Mai (10,191.57 במקום 11,250 באט)", done: false },
         { id: 204, text: "🚐 בירורים מול רד בריק (פאי): איסוף מהשדה בצ'אנג מאי, חוות סחלבים, נמרים, שיפוץ במקדש הבודהה, ולבקש את הנהג קני", done: false },
         { id: 205, text: "🚗 לקחת מבתאל מספר של הנהג סם לנסיעת יום טיול מקראבי לפוקט (13.3) ולבדוק הגעה לבית קפה Ma Doo Bua", done: false },
         { id: 206, text: "🚤 קוסמוי: לסגור אופנוע ים / אי החזירים דרך 'חן תאילנד' יומיים מראש בוואטסאפ + לברר שעות מופע אש Coco Tam's ושוק הדייגים", done: false },
@@ -624,8 +960,10 @@
     ];
 
     let appData = {
-        itinerary: JSON.parse(localStorage.getItem('thailand_itinerary_v5')) || defaultItinerary,
-        todos: JSON.parse(localStorage.getItem('thailand_todos_v5')) || defaultTodos
+        itinerary: JSON.parse(localStorage.getItem('thailand_itinerary_v6')) || defaultItinerary,
+        todos: JSON.parse(localStorage.getItem('thailand_todos_v6')) || defaultTodos,
+        expenses: JSON.parse(localStorage.getItem('thailand_expenses_v6')) || defaultExpenses,
+        rates: JSON.parse(localStorage.getItem('thailand_rates_v6')) || defaultRates
     };
 
     let currentFilter = 'all';
@@ -694,12 +1032,12 @@
                 const fileData = await res.json();
                 const decoded = JSON.parse(base64ToUtf8(fileData.content));
                 if (decoded.itinerary && decoded.todos) {
-                    appData = decoded;
-                    localStorage.setItem('thailand_itinerary_v5', JSON.stringify(appData.itinerary));
-                    localStorage.setItem('thailand_todos_v5', JSON.stringify(appData.todos));
-                    renderCalendar();
-                    renderTodos();
-                    renderItinerary();
+                    appData.itinerary = decoded.itinerary;
+                    appData.todos = decoded.todos;
+                    if (decoded.expenses) appData.expenses = decoded.expenses;
+                    if (decoded.rates) appData.rates = decoded.rates;
+                    saveLocalOnly();
+                    renderAll();
                 }
                 setSyncStatus("☁️ מסונכרן אוטומטית עם GitHub ✓");
                 if (manual) showToast("הנתונים עודכנו מ-GitHub ✓");
@@ -761,11 +1099,111 @@
         }
     }
 
+    function saveLocalOnly() {
+        localStorage.setItem('thailand_itinerary_v6', JSON.stringify(appData.itinerary));
+        localStorage.setItem('thailand_todos_v6', JSON.stringify(appData.todos));
+        localStorage.setItem('thailand_expenses_v6', JSON.stringify(appData.expenses));
+        localStorage.setItem('thailand_rates_v6', JSON.stringify(appData.rates));
+    }
+
     function saveData() {
-        localStorage.setItem('thailand_itinerary_v5', JSON.stringify(appData.itinerary));
-        localStorage.setItem('thailand_todos_v5', JSON.stringify(appData.todos));
+        saveLocalOnly();
         showToast("נשמר ✓");
         syncToGitHub();
+    }
+
+    // תקציב והמרות מטבע
+    function toIls(amount, currency) {
+        const val = parseFloat(amount) || 0;
+        if (currency === 'ILS') return val;
+        if (currency === 'USD') return val * (appData.rates.usdToIls || 3.65);
+        if (currency === 'THB') return (val / 100) * (appData.rates.thb100ToIls || 10.6);
+        return val;
+    }
+
+    function updateRates() {
+        appData.rates.usdToIls = parseFloat(document.getElementById('rateUsd').value) || 3.65;
+        appData.rates.thb100ToIls = parseFloat(document.getElementById('rateThb100').value) || 10.6;
+        saveData();
+        renderBudget();
+    }
+
+    function updateExpenseAmount(id, newVal) {
+        const exp = appData.expenses.find(e => e.id === id);
+        if (exp) {
+            exp.amount = parseFloat(newVal) || 0;
+            saveData();
+            renderBudget();
+        }
+    }
+
+    function addExpense() {
+        const title = document.getElementById('expTitle').value.trim();
+        const category = document.getElementById('expCat').value;
+        const amount = parseFloat(document.getElementById('expAmount').value) || 0;
+        const currency = document.getElementById('expCurrency').value;
+        if (!title) return;
+
+        appData.expenses.push({ id: Date.now(), title, category, amount, currency });
+        document.getElementById('expTitle').value = '';
+        document.getElementById('expAmount').value = '';
+        saveData();
+        renderBudget();
+    }
+
+    function deleteExpense(id) {
+        appData.expenses = appData.expenses.filter(e => e.id !== id);
+        saveData();
+        renderBudget();
+    }
+
+    function renderBudget() {
+        document.getElementById('rateUsd').value = appData.rates.usdToIls;
+        document.getElementById('rateThb100').value = appData.rates.thb100ToIls;
+
+        let totalUsd = 0, totalThb = 0, totalIlsDirect = 0, grandTotalIls = 0;
+        const tbody = document.getElementById('budgetTableBody');
+        tbody.innerHTML = '';
+
+        appData.expenses.forEach(exp => {
+            const amt = parseFloat(exp.amount) || 0;
+            if (exp.currency === 'USD') totalUsd += amt;
+            if (exp.currency === 'THB') totalThb += amt;
+            if (exp.currency === 'ILS') totalIlsDirect += amt;
+            const ilsEquiv = toIls(amt, exp.currency);
+            grandTotalIls += ilsEquiv;
+
+            const currLabel = exp.currency === 'USD' ? '$' : (exp.currency === 'THB' ? 'THB' : '₪');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${exp.title}</strong></td>
+                <td>${exp.category}</td>
+                <td><input type="number" step="0.01" class="inline-amount" value="${amt}" onchange="updateExpenseAmount(${exp.id}, this.value)"></td>
+                <td>${currLabel}</td>
+                <td>~ ${Math.round(ilsEquiv).toLocaleString()} ₪</td>
+                <td><button class="delete-btn" onclick="deleteExpense(${exp.id})" title="מחק">✕</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        document.getElementById('budgetSummary').innerHTML = `
+            <div class="budget-stat">
+                <div class="budget-stat-label">סה״כ בדולרים</div>
+                <div class="budget-stat-val">$${totalUsd.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</div>
+            </div>
+            <div class="budget-stat">
+                <div class="budget-stat-label">סה״כ בבאט תאילנדי</div>
+                <div class="budget-stat-val">${totalThb.toLocaleString()} ฿</div>
+            </div>
+            <div class="budget-stat">
+                <div class="budget-stat-label">סה״כ בשקלים ישיר</div>
+                <div class="budget-stat-val">${totalIlsDirect.toLocaleString()} ₪</div>
+            </div>
+            <div class="budget-stat total-ils">
+                <div class="budget-stat-label">סה״כ כללי משוער בש״ח</div>
+                <div class="budget-stat-val" style="color: #047857;">~ ${Math.round(grandTotalIls).toLocaleString()} ₪</div>
+            </div>
+        `;
     }
 
     function renderCalendar() {
@@ -906,21 +1344,26 @@
     }
 
     function resetData() {
-        if (confirm("האם את בטוחה שברצונך לאפס את כל ההערות והמשימות לברירת המחדל?")) {
+        if (confirm("האם את בטוחה שברצונך לאפס את כל הנתונים לברירת המחדל?")) {
             appData = {
                 itinerary: JSON.parse(JSON.stringify(defaultItinerary)),
-                todos: JSON.parse(JSON.stringify(defaultTodos))
+                todos: JSON.parse(JSON.stringify(defaultTodos)),
+                expenses: JSON.parse(JSON.stringify(defaultExpenses)),
+                rates: JSON.parse(JSON.stringify(defaultRates))
             };
             saveData();
-            renderCalendar();
-            renderTodos();
-            renderItinerary();
+            renderAll();
         }
     }
 
-    renderCalendar();
-    renderTodos();
-    renderItinerary();
+    function renderAll() {
+        renderBudget();
+        renderCalendar();
+        renderTodos();
+        renderItinerary();
+    }
+
+    renderAll();
     loadFromGitHub();
 </script>
 
