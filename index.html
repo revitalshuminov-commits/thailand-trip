@@ -68,7 +68,7 @@
         }
 
         .container {
-            max-width: 1050px;
+            max-width: 1080px;
             margin: 0 auto;
             padding: 16px;
         }
@@ -243,6 +243,52 @@
         .legend-item { display: flex; align-items: center; gap: 5px; }
         .legend-color { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.15); }
 
+        /* המלצות ומסעדות */
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .place-city-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            background: #f8fafc;
+        }
+
+        .place-city-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .place-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .place-list li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .map-link {
+            display: inline-block;
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.78rem;
+            margin-right: 4px;
+            background: #e0f2fe;
+            padding: 1px 6px;
+            border-radius: 6px;
+        }
+
         /* סינון ומשימות */
         .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
         .filter-btn {
@@ -277,8 +323,8 @@
         .todo-list { list-style: none; padding: 0; margin: 0; }
         .todo-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px; }
         .todo-item:last-child { border-bottom: none; }
-        .todo-item label { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; font-size: 0.95rem; }
-        .todo-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+        .todo-item label { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; font-size: 0.92rem; line-height: 1.35; }
+        .todo-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); flex-shrink: 0; }
         .todo-item.done span { text-decoration: line-through; color: var(--text-muted); }
         .delete-btn { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 1.1rem; padding: 4px; }
 
@@ -304,8 +350,8 @@
         .day-badge { font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.08); }
         .day-activity { font-size: 1.05rem; font-weight: 600; margin: 6px 0 12px; line-height: 1.4; }
 
-        .day-notes-box { background: rgba(255, 255, 255, 0.88); border-radius: 10px; padding: 10px; border: 1px solid rgba(0,0,0,0.08); }
-        .day-notes-box textarea { width: 100%; border: none; background: transparent; resize: vertical; min-height: 75px; font-size: 0.9rem; color: var(--text-main); outline: none; line-height: 1.45; }
+        .day-notes-box { background: rgba(255, 255, 255, 0.9); border-radius: 10px; padding: 10px; border: 1px solid rgba(0,0,0,0.08); }
+        .day-notes-box textarea { width: 100%; border: none; background: transparent; resize: vertical; min-height: 110px; font-size: 0.9rem; color: var(--text-main); outline: none; line-height: 1.5; }
 
         .status-toast {
             position: fixed;
@@ -329,7 +375,7 @@
 
 <header>
     <h1>🇹🇭 הטיול שלי לתאילנד</h1>
-    <p>25.2.2027 – 17.3.2027</p>
+    <p>25.2.2027 – 17.3.2027 | מסלול מלא, מלונות, המלצות וגיבוי</p>
     <div class="sync-pill" id="syncStatus">⏳ בודק חיבור ל-GitHub...</div>
 </header>
 
@@ -355,7 +401,7 @@
     <div class="section-card">
         <div class="section-title">
             <span>📅 מבט על – טבלת המסלול השבועית</span>
-            <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">לחצי על יום בטבלה כדי לקפוץ לפרטי המלון וההערות 👇</span>
+            <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">לחצי על יום בטבלה כדי לקפוץ לפירוט המלא שלו 👇</span>
         </div>
         
         <div class="calendar-wrapper">
@@ -411,8 +457,8 @@
             <div class="hotel-box">
                 <div class="hotel-dates">27.2 – 1.3 (2 לילות / 3 ימים) | צ'אנג מאי ופאי</div>
                 <div class="hotel-name">טיול מצ'אנג מאי לפאי – רד בריק</div>
-                <div class="hotel-detail">חבילת טיול + לינה</div>
-                <div class="hotel-price">מחיר: 13,800 באט</div>
+                <div class="hotel-detail">לינה בפאי: Diamond De Pai (או דומה)</div>
+                <div class="hotel-price">מחיר חבילה: 13,800 באט</div>
             </div>
 
             <div class="hotel-box price-alert">
@@ -435,7 +481,7 @@
                 <div class="hotel-name">HOTEL ADAM KRABI</div>
                 <div class="hotel-detail">סוג חדר: Deluxe Pool Suite Garden View (55 sq.m)</div>
                 <div class="hotel-price">הצעת סוכן: 39,600 באט (בוקינג: 37,259.96 באט)</div>
-                <div class="hotel-alert-tag">⚠️ <strong>אזהרת סוכן:</strong> הסוכן לא ממליץ על המלון (תחזוקה וניקיון ירודים והמון תלונות, בדומה למלון פנאן). בנוסף בבוקינג זול ב-2,340 באט.</div>
+                <div class="hotel-alert-tag">⚠️ <strong>אזהרת סוכן:</strong> תחזוקה וניקיון ירודים והמון תלונות (כמו מלון פנאן) – מומלץ להחליף מלון.</div>
             </div>
 
             <div class="hotel-box warning">
@@ -443,7 +489,62 @@
                 <div class="hotel-name">Four Points by Sheraton Patong Beach</div>
                 <div class="hotel-detail">סוג חדר: Standard Room 27 sqm</div>
                 <div class="hotel-price">מחיר: 26,000 באט</div>
-                <div class="hotel-alert-tag">⚠️ <strong>הערת סוכן:</strong> מלון מעולה ומרכזי, אך החדרים ההתחלתיים (Standard) ללא חלון או מרפסת – לשקול שדרוג חדר בהצעה.</div>
+                <div class="hotel-alert-tag">⚠️ <strong>הערת סוכן:</strong> החדרים ההתחלתיים (Standard) ללא חלון או מרפסת – לבדוק שדרוג חדר בהצעה.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- מדריך מקומות, מסעדות ושווקים מהדוקס -->
+    <div class="section-card">
+        <div class="section-title">
+            <span>📍 המלצות, מסעדות, שווקים וספא (מהמסמך שלך)</span>
+            <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">לחיצה פותחת ניווט ב-Google Maps</span>
+        </div>
+        <div class="places-grid">
+            <div class="place-city-card" style="background: #fefce8;">
+                <div class="place-city-title">🟡 צ'אנג מאי ופאי</div>
+                <ul class="place-list">
+                    <li><strong>The North Cafe:</strong> אחלה קפה, אוכל ואווירה עם נוף יפה <a class="map-link" href="https://maps.google.com/?q=The+North+Cafe+Chiang+Mai" target="_blank">מפה</a></li>
+                    <li><strong>So Chill Coffee:</strong> נוף ואווירה מדהימים (האוכל פחות) <a class="map-link" href="https://maps.google.com/?q=So+Chill+Coffee+Chiang+Mai" target="_blank">מפה</a></li>
+                    <li><strong>Dantewada:</strong> פארק מפלים ומלאכים מיוחד וכיפי <a class="map-link" href="https://maps.google.com/?q=Dantewada+Chiang+Mai" target="_blank">מפה</a></li>
+                    <li><strong>Night Safari:</strong> רכבות בלילה – חוויה, במיוחד כשגשום <a class="map-link" href="https://maps.google.com/?q=Chiang+Mai+Night+Safari" target="_blank">מפה</a></li>
+                    <li><strong>Phaploen Market:</strong> שוק (בתאל עשתה שם כיסוי דרכון) <a class="map-link" href="https://maps.google.com/?q=Phaploen+Market+Chiang+Mai" target="_blank">מפה</a></li>
+                    <li><strong>Chiang Mai Night Bazaar:</strong> שוק הלילה הפועל מדי ערב <a class="map-link" href="https://maps.google.com/?q=Chiang+Mai+Night+Bazaar" target="_blank">מפה</a></li>
+                    <li><strong>Loi Kroh Boxing Stadium:</strong> מופע אגרוף תאילנדי ושוק ליד <a class="map-link" href="https://maps.google.com/?q=Loi+Kroh+Boxing+Stadium+Chiang+Mai" target="_blank">מפה</a></li>
+                </ul>
+            </div>
+
+            <div class="place-city-card" style="background: #fff7ed;">
+                <div class="place-city-title">🟠 קוסמוי</div>
+                <ul class="place-list">
+                    <li><strong>Coco Tam's:</strong> בר-מסעדה על החוף עם מופע אש בערב <a class="map-link" href="https://maps.google.com/?q=Coco+Tams+Koh+Samui" target="_blank">מפה</a></li>
+                    <li><strong>Jungle Club:</strong> בית קפה עם תצפית מושלמת (להגיע לפני שקיעה) <a class="map-link" href="https://maps.google.com/?q=The+Jungle+Club+Koh+Samui" target="_blank">מפה</a></li>
+                    <li><strong>Fisherman's Village (Bophut):</strong> שוק הדייגים בערב <a class="map-link" href="https://maps.google.com/?q=Fishermans+Village+Bophut+Koh+Samui" target="_blank">מפה</a></li>
+                    <li><strong>Rose Sand Massage:</strong> מסאז' מומלץ על החוף <a class="map-link" href="https://maps.google.com/?q=Rose+Sand+Massage+Koh+Samui" target="_blank">מפה</a></li>
+                    <li><strong>Samui Jungle X Quad:</strong> טיול טרקטורונים <a class="map-link" href="https://maps.google.com/?q=Samui+Jungle+Quad" target="_blank">מפה</a></li>
+                </ul>
+            </div>
+
+            <div class="place-city-card" style="background: #eff6ff;">
+                <div class="place-city-title">🔵 קראבי</div>
+                <ul class="place-list">
+                    <li><strong>Ao Nang Landmark Night Market:</strong> שוק לילה (יש גם מופע אש קטן) <a class="map-link" href="https://maps.google.com/?q=Ao+Nang+Landmark+Night+Market+Krabi" target="_blank">מפה</a></li>
+                    <li><strong>Reeve Beach Club:</strong> מסעדה בריילי ביץ' עם מופע אש נחמד <a class="map-link" href="https://maps.google.com/?q=Reeve+Beach+Club+Krabi" target="_blank">מפה</a></li>
+                    <li><strong>Sankara Massage:</strong> מסאז' מומלץ אחרי שייט לאי הונג <a class="map-link" href="https://maps.google.com/?q=Sankara+Massage+Ao+Nang+Krabi" target="_blank">מפה</a></li>
+                </ul>
+            </div>
+
+            <div class="place-city-card" style="background: #fef2f2;">
+                <div class="place-city-title">🔴 פוקט (ובדרך מקראבי)</div>
+                <ul class="place-list">
+                    <li><strong>Ma Doo Bua Cafe:</strong> בית קפה ציורי עם עלי לוטוס ענקיים וצילומי רחפן (נפתח ב-9:00) <a class="map-link" href="https://maps.google.com/?q=Ma+Doo+Bua+Cafe+Phuket" target="_blank">מפה</a></li>
+                    <li><strong>Samet Nangshe Viewpoint:</strong> תצפית מטורפת בדרך מקראבי <a class="map-link" href="https://maps.google.com/?q=Samet+Nangshe+Viewpoint" target="_blank">מפה</a></li>
+                    <li><strong>Phumontra Phuket (הסניף הגדול):</strong> ספא שווה (~200 ₪ לאדם, אבנים חמות + מסכת קולגן) <a class="map-link" href="https://maps.google.com/?q=Phumontra+Massage+Phuket" target="_blank">מפה</a></li>
+                    <li><strong>Savoey Seafood Restaurant:</strong> מסעדת דגים על הגריל מומלצת <a class="map-link" href="https://maps.google.com/?q=Savoey+Seafood+Patong+Phuket" target="_blank">מפה</a></li>
+                    <li><strong>Sushibox Patong:</strong> מסעדת סושי טעימה <a class="map-link" href="https://maps.google.com/?q=Sushibox+Patong" target="_blank">מפה</a></li>
+                    <li><strong>Aungku Phuket:</strong> בית קפה מעוצב עם ורדים לצילומים <a class="map-link" href="https://maps.google.com/?q=Aungku+Phuket" target="_blank">מפה</a></li>
+                    <li><strong>Chillva Market & Naka Market:</strong> שווקי לילה מומלצים (פאד תאי!) <a class="map-link" href="https://maps.google.com/?q=Chillva+Market+Phuket" target="_blank">מפה</a></li>
+                </ul>
             </div>
         </div>
     </div>
@@ -486,47 +587,49 @@
     const DATA_FILE_PATH = "trip-data.json";
 
     const defaultItinerary = [
-        { id: 1, week: 0, dayOfWeek: 4, date: "25.2.27", dayName: "יום חמישי", location: "ישראל ✈️ בנגקוק", shortLoc: "ישראל - בנגקוק", category: "flight", activity: "יום טיסה בלבד", notes: "" },
-        { id: 2, week: 0, dayOfWeek: 5, date: "26.2.27", dayName: "יום שישי", location: "בנגקוק ✈️ צ'אנג מאי", shortLoc: "בנגקוק - צ'אנג מאי", category: "transit", activity: "יום טיסות בלבד + צ'ק אין בצ'אנג מאי", notes: "🏨 מלון (26.2–27.2): Dusit Princess Chiang Mai\n🛏️ חדר: Deluxe 32 sq. m | מחיר: 3,750 באט (המטייל תאילנד)" },
-        { id: 3, week: 0, dayOfWeek: 6, date: "27.2.27", dayName: "יום שבת", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי / פאי", category: "chiangmai", activity: "טיול 3 ימים לפאי – רד בריק (יום 1)", notes: "🚐 חבילת טיול רד בריק (27.2–1.3) | מחיר כולל: 13,800 באט" },
-        { id: 4, week: 1, dayOfWeek: 0, date: "28.2.27", dayName: "יום ראשון", location: "צ'אנג מאי / פאי", shortLoc: "פאי (רד בריק)", category: "chiangmai", activity: "טיול 3 ימים לפאי – רד בריק (יום 2)", notes: "🚐 המשך טיול רד בריק בפאי (כלול בחבילת 13,800 באט)" },
-        { id: 5, week: 1, dayOfWeek: 1, date: "1.3.27", dayName: "יום שני", location: "צ'אנג מאי / פאי", shortLoc: "חזרה לצ'אנג מאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 3) + חזרה לצ'אנג מאי", notes: "🏨 צ'ק אין (1.3–4.3): Dusit Princess Chiang Mai\n🛏️ חדר: Deluxe 32 sq. m | מחיר סוכן: 11,250 באט (בבוקינג: 10,191.57 באט - ביקשנו השוואת מחיר)" },
-        { id: 6, week: 1, dayOfWeek: 2, date: "2.3.27", dayName: "יום שלישי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "יום אומגות קינגקונג", notes: "🏨 לינה: Dusit Princess Chiang Mai" },
-        { id: 7, week: 1, dayOfWeek: 3, date: "3.3.27", dayName: "יום רביעי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "סדנת בישול", notes: "🏨 לינה: Dusit Princess Chiang Mai" },
-        { id: 8, week: 1, dayOfWeek: 4, date: "4.3.27", dayName: "יום חמישי", location: "צ'אנג מאי ✈️ קוסמוי", shortLoc: "צ'אנג מאי - קוסמוי", category: "transit", activity: "יום מעבר וטיסה לצ'אנג מאי - קוסמוי", notes: "🏨 צ'ק אין קוסמוי (4.3–9.3): SALA Samui Chaweng Beach Resort\n🛏️ חדר: Oceanfront Balcony Pool Suite (66 sq m) | מחיר: 115,955 באט" },
-        { id: 9, week: 1, dayOfWeek: 5, date: "5.3.27", dayName: "יום שישי", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "טיול אופנוע ים (חן תאילנד)", notes: "🏨 לינה: SALA Samui Chaweng Beach Resort" },
-        { id: 10, week: 1, dayOfWeek: 6, date: "6.3.27", dayName: "יום שבת", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "מופע אש קוקוטמאס (לברר באקסל של בתאל)", notes: "🏨 לינה: SALA Samui Chaweng Beach Resort" },
-        { id: 11, week: 2, dayOfWeek: 0, date: "7.3.27", dayName: "יום ראשון", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "טיול טרקטורונים", notes: "🏨 לינה: SALA Samui Chaweng Beach Resort" },
-        { id: 12, week: 2, dayOfWeek: 1, date: "8.3.27", dayName: "יום שני", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "תצפית יפה בקוסמוי - Jungle Club", notes: "🏨 לינה: SALA Samui Chaweng Beach Resort" },
-        { id: 13, week: 2, dayOfWeek: 2, date: "9.3.27", dayName: "יום שלישי", location: "קוסמוי ✈️ קראבי", shortLoc: "קוסמוי - קראבי", category: "transit", activity: "טיסה מקוסמוי לקראבי", notes: "🏨 צ'ק אין קראבי (9.3–13.3): HOTEL ADAM KRABI\n🛏️ חדר: Deluxe Pool Suite Garden View (55 sq.m) | מחיר: 39,600 באט (בוקינג: 37,259.96 באט)\n⚠️ אזהרת סוכן: תחזוקה וניקיון ירודים והמון תלונות (כמו מלון פנאן) - לשקול להחליף!" },
-        { id: 14, week: 2, dayOfWeek: 3, date: "10.3.27", dayName: "יום רביעי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "טיול יום לריילי ביץ'", notes: "🏨 לינה: HOTEL ADAM KRABI (או מלון חלופי)" },
-        { id: 15, week: 2, dayOfWeek: 4, date: "11.3.27", dayName: "יום חמישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "טיול לאי הונג קונג (Klook)", notes: "🏨 לינה: HOTEL ADAM KRABI (או מלון חלופי)" },
-        { id: 16, week: 2, dayOfWeek: 5, date: "12.3.27", dayName: "יום שישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום במלון", notes: "🏨 לינה: HOTEL ADAM KRABI (או מלון חלופי)" },
-        { id: 17, week: 2, dayOfWeek: 6, date: "13.3.27", dayName: "יום שבת", location: "קראבי ➡️ פוקט", shortLoc: "קראבי - פוקט", category: "transit", activity: "רכב יום טיול (מספר מבתאל)", notes: "🏨 צ'ק אין פוקט (13.3–17.3): Four Points By Marriott Patong Beach Resort\n🛏️ חדר: Standard Room 27 sqm | מחיר: 26,000 באט\n⚠️ הערת סוכן: חדר Standard ללא חלון או מרפסת – לבדוק אופציית שדרוג!" },
-        { id: 18, week: 3, dayOfWeek: 0, date: "14.3.27", dayName: "יום ראשון", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "טיול 4 איים - Klook (לברר מול מי)", notes: "🏨 לינה: Four Points By Marriott Patong Beach" },
-        { id: 19, week: 3, dayOfWeek: 1, date: "15.3.27", dayName: "יום שני", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום ספא", notes: "🏨 לינה: Four Points By Marriott Patong Beach" },
-        { id: 20, week: 3, dayOfWeek: 2, date: "16.3.27", dayName: "יום שלישי", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום במלון מנוחה", notes: "🏨 לינה: Four Points By Marriott Patong Beach" },
-        { id: 21, week: 3, dayOfWeek: 3, date: "17.3.27", dayName: "יום רביעי", location: "פוקט ✈️ ישראל", shortLoc: "פוקט - ישראל", category: "flight", activity: "יום עזיבה לארץ", notes: "✈️ צ'ק אאוט מ-Four Points Patong וטיסה חזרה לישראל" }
+        { id: 1, week: 0, dayOfWeek: 4, date: "25.2.27", dayName: "יום חמישי", location: "ישראל ✈️ בנגקוק", shortLoc: "ישראל - בנגקוק", category: "flight", activity: "יום טיסה בלבד", notes: "✈️ המראה מישראל לכיוון בנגקוק." },
+        { id: 2, week: 0, dayOfWeek: 5, date: "26.2.27", dayName: "יום שישי", location: "בנגקוק ✈️ צ'אנג מאי", shortLoc: "בנגקוק - צ'אנג מאי", category: "transit", activity: "יום 1: קונקשן בבנגקוק + הגעה למלון בצ'אנג מאי", notes: "🏨 מלון (26.2–27.2): Dusit Princess Chiang Mai (Deluxe 32 sq. m | 3,750 באט)\n💵 להמיר כסף מדולר לבאט בשדה בבנגקוק + לבדוק זמן המתנה ואיך מגיעים למלון (לברר אם יש איסוף מרד בריק).\n🦟 לקנות ספריי נגד יתושים בצ'אנג מאי.\n🌙 בערב: סיבוב ב-Chiang Mai Night Bazaar." },
+        { id: 3, week: 0, dayOfWeek: 6, date: "27.2.27", dayName: "יום שבת", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי / פאי", category: "chiangmai", activity: "יום 2: טיול לפאי – יום 1 (רד בריק)", notes: "🚐 איסוף מהמלון: 09:15–09:30 (חבילת 3 ימים רד בריק – 13,800 באט).\n• אומגות עם חברת Phoenix (8 תחנות בסטנדרט אירופאי).\n• Bua Thong Sticky Waterfall (מפל אבן גיר שניתן לטפס עליו).\n• World War II Memorial Bridge (גשר ברזל בכניסה לפאי).\n🏨 לינה: Diamond De Pai (או דומה) + טיול ערב עצמאי בעיירה פאי.\n❓ לברר מול רד בריק: חוות סחלבים, נמרים, והנהג קני." },
+        
+        { id: 4, week: 1, dayOfWeek: 0, date: "28.2.27", dayName: "יום ראשון", location: "צ'אנג מאי / פאי", shortLoc: "פאי (רד בריק)", category: "chiangmai", activity: "יום 3: טיול לפאי – יום 2", notes: "• Wat Phra That Mae Yen – מקדש הבודהה הלבן בפאי.\n• Yunnan Village (הכפר הסיני) – טעימות תה + חץ וקשת.\n• Off Road – נסיעת שטח בפאי.\n• Buddha Bamboo Bridge – גשר במבוק 800 מטר מעל שדות אורז (תמונה על רשת).\n• Pai Grand Canyon + מעיינות חמים (Hot Spring in Pai).\n🏨 לינה: Diamond De Pai + ערב חופשי בפאי." },
+        { id: 5, week: 1, dayOfWeek: 1, date: "1.3.27", dayName: "יום שני", location: "צ'אנג מאי / פאי", shortLoc: "חזרה לצ'אנג מאי", category: "chiangmai", activity: "יום 4: טיול לפאי – יום 3 + חזרה לצ'אנג מאי", notes: "• בית קפה עם נוף בדרך לצ'אנג מאי.\n• חווה לטיפול בפילים (האכלה ורחיצה בנהר Mae Taeng) + רפטינג מים לבנים.\n• Long Neck Village (שבט ארוכות הצוואר).\n🏨 צ'ק אין (1.3–4.3): Dusit Princess Chiang Mai (Deluxe | 11,250 באט / בוקינג 10,191.57 באט).\n🛍️ ערב: שוק Phaploen Market (כיסוי דרכון) + ספא." },
+        { id: 6, week: 1, dayOfWeek: 2, date: "2.3.27", dayName: "יום שלישי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "יום 5: אומגות קינג קונג (King Kong Zipline)", notes: "🌴 יום אומגות בקינג קונג (נופים מטורפים! בתאל סגרה דרך קני המדריך של פאי).\n🏨 לינה: Dusit Princess Chiang Mai.\n🌙 ערב: שוק לילה + מסאז' + 7/11." },
+        { id: 7, week: 1, dayOfWeek: 3, date: "3.3.27", dayName: "יום רביעי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "יום 6: סדנת בישול + אגרוף תאילנדי", notes: "🍳 סדנת בישול: Asia Scenic @ Farm (https://www.asiascenic.com/).\n🥊 ערב: מופע האבקות ב-Loi Kroh Boxing Stadium + שוק Thai Boxing + מסאז'.\n🏨 לינה: Dusit Princess Chiang Mai." },
+        { id: 8, week: 1, dayOfWeek: 4, date: "4.3.27", dayName: "יום חמישי", location: "צ'אנג מאי ✈️ קוסמוי", shortLoc: "צ'אנג מאי - קוסמוי", category: "transit", activity: "יום 7: טיסה מצ'אנג מאי לקוסמוי", notes: "🏨 צ'ק אין קוסמוי (4.3–9.3): SALA Samui Chaweng Beach Resort\n🛏️ חדר: Oceanfront Balcony Pool Suite (66 sq m) | מחיר: 115,955 באט.\n🌙 ערב: סיבוב בשוק של קוסמוי." },
+        { id: 9, week: 1, dayOfWeek: 5, date: "5.3.27", dayName: "יום שישי", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "יום 8: טיול אופנוע ים + אי החזירים / יום חוף", notes: "🚤 טיול אופנוע ים / אי החזירים דרך חברה ישראלית ('חן תאילנד' – לסגור יומיים מראש בוואטסאפ).\n🏖️ קיאק של המלון, בריכה בחדר, מסאז' על החוף ב-Rose Sand, לאכול תירס ופירות מנגוסטין.\n🌙 ערב: שוק הדייגים Fisherman's Village (Bophut Beach) – לוודא ימי פעילות." },
+        { id: 10, week: 1, dayOfWeek: 6, date: "6.3.27", dayName: "יום שבת", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "יום 9: מופע אש Coco Tam's", notes: "🔥 ערב במסעדת/בר חוף Coco Tam's – מופע אש (לברר שעות וימי פעילות מדויקים + לבדוק באקסל של בתאל).\n🏨 לינה: SALA Samui Chaweng Beach Resort." },
+        
+        { id: 11, week: 2, dayOfWeek: 0, date: "7.3.27", dayName: "יום ראשון", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "יום 10: טיול טרקטורונים (Samui Jungle X Quad)", notes: "🏍️ טיול טרקטורונים מהרחוב (Samui Jungle X Quad).\n💆‍♀️ מסאז' מתנה במלון + צמות בשיער + שוק.\n🏨 לינה: SALA Samui Chaweng Beach Resort." },
+        { id: 12, week: 2, dayOfWeek: 1, date: "8.3.27", dayName: "יום שני", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "יום 11: מלון, חוף ותצפית Jungle Club", notes: "🌅 תצפית יפה ב-Jungle Club (בית קפה עם נוף מושלם – להגיע לפני השקיעה).\n💆‍♀️ מסאז' + שוק.\n🏨 לינה: SALA Samui Chaweng Beach Resort." },
+        { id: 13, week: 2, dayOfWeek: 2, date: "9.3.27", dayName: "יום שלישי", location: "קוסמוי ✈️ קראבי", shortLoc: "קוסמוי - קראבי", category: "transit", activity: "יום 12: טיסה מקוסמוי לקראבי", notes: "🏨 צ'ק אין קראבי (9.3–13.3): HOTEL ADAM KRABI (55 sq.m | 39,600 באט / בוקינג 37,259.96 באט).\n⚠️ אזהרת סוכן: תחזוקה וניקיון ירודים והמון תלונות (כמו פנאן) – לשקול להחליף מלון!\n🌙 ערב: שוק לילה Ao Nang Landmark Night Market (כולל מופע אש קטן)." },
+        { id: 14, week: 2, dayOfWeek: 3, date: "10.3.27", dayName: "יום רביעי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום 13: טיול יום לריילי ביץ' (Railay Beach)", notes: "⛵ הגעה לריילי ביץ' בסירה.\n🍽️ לאכול במסעדת Reeve Beach Club (יש שם מופע אש נחמד)." },
+        { id: 15, week: 2, dayOfWeek: 4, date: "11.3.27", dayName: "יום חמישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום 14: הפלגה לאי הונג (Hong Island) דרך Klook", notes: "🏝️ טיול יום לאי הונג דרך Klook.\n💆‍♀️ אחרי השייט: מסאז' מומלץ ב-Sankara." },
+        { id: 16, week: 2, dayOfWeek: 5, date: "12.3.27", dayName: "יום שישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום 15: יום מנוחה במלון", notes: "🥥 יום רגוע במלון (לפנק באסאי / בריכה)." },
+        { id: 17, week: 2, dayOfWeek: 6, date: "13.3.27", dayName: "יום שבת", location: "קראבי ➡️ פוקט", shortLoc: "קראבי - פוקט", category: "transit", activity: "יום 16: יום טיול ומעבר מקראבי לפוקט (נהג סם)", notes: "🚗 נסיעת יום טיול מקראבי לפוקט (לברר מספר מבתאל / לחפש נהג סם):\n1. מערת הנטיפים Tham Phung Chang\n2. מערת מקדש הקופים Suwan Khuha Cave (עם חלוק אדום)\n3. תצפית Samet Nangshe\n4. בית קפה Ma Doo Bua בפוקט (עלי לוטוס ענקיים וצילומי רחפן – לברר שעת הגעה ושריון מקום).\n🏨 צ'ק אין פוקט (13.3–17.3): Four Points By Marriott Patong Beach (26,000 באט – לבדוק שדרוג מחדר ללא חלון!).\n🍽️ ערב: מסעדת דגים Savoey Seafood + שוק Patong Beach." },
+        
+        { id: 18, week: 3, dayOfWeek: 0, date: "14.3.27", dayName: "יום ראשון", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום 17: טיול 4 האיים (ג'יימס בונד) דרך Klook", notes: "🚤 הפלגה ל-4 האיים / ג'יימס בונד דרך Klook (לברר מול מי בתאל סגרה; להשוות מול 7 האיים לקופיפי).\n🍽️ ערב: Savoey Seafood Restaurant." },
+        { id: 19, week: 3, dayOfWeek: 1, date: "15.3.27", dayName: "יום שני", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום 18: חופים, קפה ושווקי לילה בפוקט", notes: "🏖️ Patong Beach + שייקים בחוף + חוף אי פילים (מונית יורדת לחוף עם לבבות לצילומים).\n☕ בית קפה Aungku Craft & Cafe (עיצוב ורדים לצילומים) + סושי טעים ב-Sushibox Patong.\n🛍️ קניון סנטרל + שווקי לילה: Chillva Market ו-Naka Market (פאד תאי!)." },
+        { id: 20, week: 3, dayOfWeek: 2, date: "16.3.27", dayName: "יום שלישי", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום 19: יום ספא מפנק + מנוחה (יום אחרון מלא)", notes: "💆‍♀️ יום ספא ב-Phumontra Phuket (הסניף הגדול – לקבוע מקום מראש! עלה ~200 ₪ לאדם: שעתיים אבנים חמות + מסכת קולגן).\n🏨 מנוחה והתארגנות לטיסה." },
+        { id: 21, week: 3, dayOfWeek: 3, date: "17.3.27", dayName: "יום רביעי", location: "פוקט ✈️ ישראל", shortLoc: "פוקט - ישראל", category: "flight", activity: "יום 20: טיסה חזרה מפוקט לישראל", notes: "✈️ צ'ק אאוט מ-Four Points Patong, הגעה לשדה התעופה וטיסה בצהריים חזרה לארץ." }
     ];
 
     const defaultTodos = [
-        { id: 201, text: "⚠️ דחוף קראבי (9.3–13.3): הסוכן מזהיר ש-HOTEL ADAM KRABI ברמת תחזוקה וניקיון ירודה (כמו פנאן) – להחליף מלון או לבקש חלופה!", done: false },
+        { id: 201, text: "⚠️ דחוף קראבי (9.3–13.3): הסוכן מזהיר ש-HOTEL ADAM KRABI ברמת תחזוקה וניקיון ירודה (כמו פנאן) – להחליף מלון!", done: false },
         { id: 202, text: "⚠️ פוקט (13.3–17.3): לבדוק בהצעה את שדרוג החדר ב-Four Points Patong (החדר הרגיל ללא חלון/מרפסת)", done: false },
         { id: 203, text: "💰 לוודא מול הסוכן השוואת מחיר בוקינג ל-Dusit Princess Chiang Mai (10,191.57 במקום 11,250 באט)", done: false },
-        { id: 101, text: "לברר באקסל של בתאל לגבי מופע אש / מסעדת קוקוטמאס (6.3)", done: false },
-        { id: 102, text: "לקחת מספר מבתאל לרכב יום טיול מקראבי לפוקט (13.3)", done: false },
-        { id: 103, text: "לברר מול מי סוגרים טיול 4 איים בפוקט דרך Klook (14.3)", done: false },
-        { id: 104, text: "לוודא סגירת טיול אופנוע ים דרך חן תאילנד (5.3)", done: false }
+        { id: 204, text: "🚐 בירורים מול רד בריק (פאי): איסוף מהשדה בצ'אנג מאי, חוות סחלבים, נמרים, שיפוץ במקדש הבודהה, ולבקש את הנהג קני", done: false },
+        { id: 205, text: "🚗 לקחת מבתאל מספר של הנהג סם לנסיעת יום טיול מקראבי לפוקט (13.3) ולבדוק הגעה לבית קפה Ma Doo Bua", done: false },
+        { id: 206, text: "🚤 קוסמוי: לסגור אופנוע ים / אי החזירים דרך 'חן תאילנד' יומיים מראש בוואטסאפ + לברר שעות מופע אש Coco Tam's ושוק הדייגים", done: false },
+        { id: 207, text: "🏝️ פוקט: לברר מול בתאל דרך מי סגרה טיול 4 האיים (ג'יימס בונד) בקלוק + לקבוע תור מראש לספא Phumontra (הסניף הגדול)", done: false }
     ];
 
     let appData = {
-        itinerary: JSON.parse(localStorage.getItem('thailand_itinerary_v4')) || defaultItinerary,
-        todos: JSON.parse(localStorage.getItem('thailand_todos_v4')) || defaultTodos
+        itinerary: JSON.parse(localStorage.getItem('thailand_itinerary_v5')) || defaultItinerary,
+        todos: JSON.parse(localStorage.getItem('thailand_todos_v5')) || defaultTodos
     };
 
     let currentFilter = 'all';
 
-    // זיהוי אוטומטי של שם התיקייה מתוך כתובת האתר ב-GitHub Pages
     function detectRepoName() {
         const savedRepo = localStorage.getItem('gh_repo_name');
         if (savedRepo) return savedRepo;
@@ -558,7 +661,6 @@
         syncToGitHub();
     }
 
-    // קידוד ופענוח UTF-8 עבור Base64 (תומך בעברית מלאה)
     function utf8ToBase64(str) {
         return btoa(unescape(encodeURIComponent(str)));
     }
@@ -566,7 +668,6 @@
         return decodeURIComponent(escape(atob(str)));
     }
 
-    // טעינת נתונים מ-GitHub
     async function loadFromGitHub(manual = false) {
         const repo = detectRepoName();
         const token = localStorage.getItem('gh_token');
@@ -594,8 +695,8 @@
                 const decoded = JSON.parse(base64ToUtf8(fileData.content));
                 if (decoded.itinerary && decoded.todos) {
                     appData = decoded;
-                    localStorage.setItem('thailand_itinerary_v4', JSON.stringify(appData.itinerary));
-                    localStorage.setItem('thailand_todos_v4', JSON.stringify(appData.todos));
+                    localStorage.setItem('thailand_itinerary_v5', JSON.stringify(appData.itinerary));
+                    localStorage.setItem('thailand_todos_v5', JSON.stringify(appData.todos));
                     renderCalendar();
                     renderTodos();
                     renderItinerary();
@@ -603,7 +704,6 @@
                 setSyncStatus("☁️ מסונכרן אוטומטית עם GitHub ✓");
                 if (manual) showToast("הנתונים עודכנו מ-GitHub ✓");
             } else if (res.status === 404) {
-                // הקובץ עדיין לא קיים ב-GitHub, ניצור אותו עכשיו
                 await syncToGitHub();
             } else {
                 setSyncStatus("⚠️ שגיאת חיבור ל-GitHub (בדקי את ה-Token)");
@@ -613,7 +713,6 @@
         }
     }
 
-    // שמירת נתונים אוטומטית לתוך GitHub
     async function syncToGitHub() {
         const repo = detectRepoName();
         const token = localStorage.getItem('gh_token');
@@ -623,7 +722,6 @@
         const url = `https://api.github.com/repos/${GITHUB_OWNER}/${repo}/contents/${DATA_FILE_PATH}`;
 
         try {
-            // בדיקה אם הקובץ כבר קיים כדי לקבל את ה-sha שלו
             let sha = null;
             const getRes = await fetch(`${url}?t=${Date.now()}`, {
                 headers: {
@@ -664,8 +762,8 @@
     }
 
     function saveData() {
-        localStorage.setItem('thailand_itinerary_v4', JSON.stringify(appData.itinerary));
-        localStorage.setItem('thailand_todos_v4', JSON.stringify(appData.todos));
+        localStorage.setItem('thailand_itinerary_v5', JSON.stringify(appData.itinerary));
+        localStorage.setItem('thailand_todos_v5', JSON.stringify(appData.todos));
         showToast("נשמר ✓");
         syncToGitHub();
     }
@@ -820,7 +918,6 @@
         }
     }
 
-    // הפעלה ראשונית
     renderCalendar();
     renderTodos();
     renderItinerary();
