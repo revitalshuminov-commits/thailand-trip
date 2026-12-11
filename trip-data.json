@@ -9,8 +9,8 @@
       "location": "ישראל ✈️ בנגקוק",
       "shortLoc": "ישראל - בנגקוק",
       "category": "flight",
-      "activity": "יום טיסה בלבד",
-      "notes": "✈️ המראה מישראל לכיוון בנגקוק."
+      "activity": "טיסת אל על LY81 לבנגקוק (22:40)",
+      "notes": "✈️ המראה מנתב\"ג טרמינל 3 בשעה 22:40 (טיסה LY81, קוד הזמנה YJZ4J2).\n💺 מושבים: 45D (עידן), 45E (רויטל)."
     },
     {
       "id": 2,
@@ -21,8 +21,8 @@
       "location": "בנגקוק ✈️ צ'אנג מאי",
       "shortLoc": "בנגקוק - צ'אנג מאי",
       "category": "transit",
-      "activity": "יום 1: קונקשן בבנגקוק + הגעה למלון בצ'אנג מאי",
-      "notes": "🏨 מלון (26.2–27.2): Dusit Princess Chiang Mai (Deluxe 32 sq. m | 3,750 באט)\n💵 להמיר כסף מדולר לבאט בשדה בבנגקוק + לבדוק זמן המתנה ואיך מגיעים למלון (לברר אם יש איסוף מרד בריק).\n🦟 לקנות ספריי נגד יתושים בצ'אנג מאי.\n🌙 בערב: סיבוב ב-Chiang Mai Night Bazaar."
+      "activity": "נחיתה בבנגקוק (14:50) + טיסה לצ'אנג מאי (18:50)",
+      "notes": "✈️ נחיתה בבנגקוק 14:50 | המשך ב-18:50 בטיסת AirAsia FD4102 (קוד הזמנה TFMSGW, מושבים 20D/20E) -> נחיתה 20:10 בטרמינל 2.\n🏨 מלון (26.2–27.2): Dusit Princess Chiang Mai (Deluxe 32 sq. m | 3,750 באט).\n💵 להמיר כסף מדולר לבאט בשדה בבנגקוק + לקנות ספריי נגד יתושים.\n🌙 בערב: סיבוב ב-Chiang Mai Night Bazaar."
     },
     {
       "id": 3,
@@ -33,8 +33,8 @@
       "location": "צ'אנג מאי / פאי",
       "shortLoc": "צ'אנג מאי / פאי",
       "category": "chiangmai",
-      "activity": "יום 2: טיול לפאי – יום 1 (רד בריק)",
-      "notes": "🚐 איסוף מהמלון: 09:15–09:30 (חבילת 3 ימים רד בריק – 13,800 באט).\n• אומגות עם חברת Phoenix (8 תחנות בסטנדרט אירופאי).\n• Bua Thong Sticky Waterfall (מפל אבן גיר שניתן לטפס עליו).\n• World War II Memorial Bridge (גשר ברזל בכניסה לפאי).\n🏨 לינה: Diamond De Pai (או דומה) + טיול ערב עצמאי בעיירה פאי.\n❓ לברר מול רד בריק: חוות סחלבים, נמרים, והנהג קני."
+      "activity": "טיול 3 ימים לפאי – יום 1 (רד בריק)",
+      "notes": "🚐 איסוף מהמלון: 09:15–09:30 (חבילת 3 ימים רד בריק – 13,800 באט).\n• אומגות עם חברת Phoenix (8 תחנות בסטנדרט אירופאי).\n• Bua Thong Sticky Waterfall (מפל אבן גיר שניתן לטפס עליו).\n• World War II Memorial Bridge (גשר ברזל בכניסה לפאי).\n🏨 לינה: Diamond De Pai (או דומה) + טיול ערב עצמאי בעיירה פאי."
     },
     {
       "id": 4,
@@ -45,8 +45,8 @@
       "location": "צ'אנג מאי / פאי",
       "shortLoc": "פאי (רד בריק)",
       "category": "chiangmai",
-      "activity": "יום 3: טיול לפאי – יום 2",
-      "notes": "• Wat Phra That Mae Yen – מקדש הבודהה הלבן בפאי.\n• Yunnan Village (הכפר הסיני) – טעימות תה + חץ וקשת.\n• Off Road – נסיעת שטח בפאי.\n• Buddha Bamboo Bridge – גשר במבוק 800 מטר מעל שדות אורז (תמונה על רשת).\n• Pai Grand Canyon + מעיינות חמים (Hot Spring in Pai).\n🏨 לינה: Diamond De Pai + ערב חופשי בפאי."
+      "activity": "טיול 3 ימים לפאי – יום 2",
+      "notes": "• Wat Phra That Mae Yen – מקדש הבודהה הלבן בפאי.\n• Yunnan Village (הכפר הסיני) – טעימות תה + חץ וקשת.\n• Off Road – נסיעת שטח בפאי.\n• Buddha Bamboo Bridge – גשר במבוק 800 מטר מעל שדות אורז.\n• Pai Grand Canyon + מעיינות חמים (Hot Spring in Pai).\n🏨 לינה: Diamond De Pai + ערב חופשי בפאי."
     },
     {
       "id": 5,
@@ -57,8 +57,8 @@
       "location": "צ'אנג מאי / פאי",
       "shortLoc": "חזרה לצ'אנג מאי",
       "category": "chiangmai",
-      "activity": "יום 4: טיול לפאי – יום 3 + חזרה לצ'אנג מאי",
-      "notes": "• בית קפה עם נוף בדרך לצ'אנג מאי.\n• חווה לטיפול בפילים (האכלה ורחיצה בנהר Mae Taeng) + רפטינג מים לבנים.\n• Long Neck Village (שבט ארוכות הצוואר).\n🏨 צ'ק אין (1.3–4.3): Dusit Princess Chiang Mai (Deluxe | 11,250 באט / בוקינג 10,191.57 באט).\n🛍️ ערב: שוק Phaploen Market (כיסוי דרכון) + ספא."
+      "activity": "טיול 3 ימים לפאי – יום 3 + חזרה לצ'אנג מאי",
+      "notes": "• בית קפה עם נוף בדרך לצ'אנג מאי.\n• חווה לטיפול בפילים (האכלה ורחיצה בנהר Mae Taeng) + רפטינג מים לבנים.\n• Long Neck Village (שבט ארוכות הצוואר).\n🏨 צ'ק אין (1.3–4.3): Dusit Princess Chiang Mai (Deluxe | 11,250 באט).\n🛍️ ערב: שוק Phaploen Market (כיסוי דרכון) + ספא."
     },
     {
       "id": 6,
@@ -69,7 +69,7 @@
       "location": "צ'אנג מאי",
       "shortLoc": "צ'אנג מאי",
       "category": "chiangmai",
-      "activity": "יום 5: אומגות קינג קונג (King Kong Zipline)",
+      "activity": "אומגות קינג קונג (King Kong Zipline)",
       "notes": "🌴 יום אומגות בקינג קונג (נופים מטורפים! בתאל סגרה דרך קני המדריך של פאי).\n🏨 לינה: Dusit Princess Chiang Mai.\n🌙 ערב: שוק לילה + מסאז' + 7/11."
     },
     {
@@ -81,7 +81,7 @@
       "location": "צ'אנג מאי",
       "shortLoc": "צ'אנג מאי",
       "category": "chiangmai",
-      "activity": "יום 6: סדנת בישול + אגרוף תאילנדי",
+      "activity": "סדנת בישול + אגרוף תאילנדי",
       "notes": "🍳 סדנת בישול: Asia Scenic @ Farm (https://www.asiascenic.com/).\n🥊 ערב: מופע האבקות ב-Loi Kroh Boxing Stadium + שוק Thai Boxing + מסאז'.\n🏨 לינה: Dusit Princess Chiang Mai."
     },
     {
@@ -93,8 +93,8 @@
       "location": "צ'אנג מאי ✈️ קוסמוי",
       "shortLoc": "צ'אנג מאי - קוסמוי",
       "category": "transit",
-      "activity": "יום 7: טיסה מצ'אנג מאי לקוסמוי",
-      "notes": "🏨 צ'ק אין קוסמוי (4.3–9.3): SALA Samui Chaweng Beach Resort\n🛏️ חדר: Oceanfront Balcony Pool Suite (66 sq m) | מחיר: 115,955 באט.\n🌙 ערב: סיבוב בשוק של קוסמוי."
+      "activity": "טיסה לקוסמוי PG242 (11:30 ➔ 13:15)",
+      "notes": "✈️ טיסת Bangkok Airways PG242 (קוד הזמנה EPQJLI, מושבים 02D/02E) – המראה 11:30, נחיתה 13:15.\n🏨 צ'ק אין קוסמוי (4.3–9.3): SALA Samui Chaweng Beach Resort (Oceanfront Balcony Pool Suite | 115,955 באט).\n🌙 ערב: סיבוב בשוק של קוסמוי."
     },
     {
       "id": 9,
@@ -105,8 +105,8 @@
       "location": "קוסמוי",
       "shortLoc": "קוסמוי",
       "category": "kohsamui",
-      "activity": "יום 8: טיול אופנוע ים + אי החזירים / יום חוף",
-      "notes": "🚤 טיול אופנוע ים / אי החזירים דרך חברה ישראלית ('חן תאילנד' – לסגור יומיים מראש בוואטסאפ).\n🏖️ קיאק של המלון, בריכה בחדר, מסאז' על החוף ב-Rose Sand, לאכול תירס ופירות מנגוסטין.\n🌙 ערב: שוק הדייגים Fisherman's Village (Bophut Beach) – לוודא ימי פעילות."
+      "activity": "אופנוע ים + אי החזירים / יום חוף",
+      "notes": "🚤 טיול אופנוע ים / אי החזירים דרך חברה ישראלית ('חן תאילנד' – לסגור יומיים מראש בוואטסאפ).\n🏖️ קיאק של המלון, בריכה בחדר, מסאז' על החוף ב-Rose Sand, תירס ופירות מנגוסטין.\n🌙 ערב: שוק הדייגים Fisherman's Village (Bophut Beach) – לוודא ימי פעילות."
     },
     {
       "id": 10,
@@ -117,8 +117,8 @@
       "location": "קוסמוי",
       "shortLoc": "קוסמוי",
       "category": "kohsamui",
-      "activity": "יום 9: מופע אש Coco Tam's",
-      "notes": "🔥 ערב במסעדת/בר חוף Coco Tam's – מופע אש (לברר שעות וימי פעילות מדויקים + לבדוק באקסל של בתאל).\n🏨 לינה: SALA Samui Chaweng Beach Resort."
+      "activity": "מופע אש Coco Tam's",
+      "notes": "🔥 ערב במסעדת/בר חוף Coco Tam's – מופע אש (לברר שעות וימי פעילות מדויקים).\n🏨 לינה: SALA Samui Chaweng Beach Resort."
     },
     {
       "id": 11,
@@ -129,7 +129,7 @@
       "location": "קוסמוי",
       "shortLoc": "קוסמוי",
       "category": "kohsamui",
-      "activity": "יום 10: טיול טרקטורונים (Samui Jungle X Quad)",
+      "activity": "טיול טרקטורונים (Samui Jungle X Quad)",
       "notes": "🏍️ טיול טרקטורונים מהרחוב (Samui Jungle X Quad).\n💆‍♀️ מסאז' מתנה במלון + צמות בשיער + שוק.\n🏨 לינה: SALA Samui Chaweng Beach Resort."
     },
     {
@@ -141,7 +141,7 @@
       "location": "קוסמוי",
       "shortLoc": "קוסמוי",
       "category": "kohsamui",
-      "activity": "יום 11: מלון, חוף ותצפית Jungle Club",
+      "activity": "מלון, חוף ותצפית Jungle Club",
       "notes": "🌅 תצפית יפה ב-Jungle Club (בית קפה עם נוף מושלם – להגיע לפני השקיעה).\n💆‍♀️ מסאז' + שוק.\n🏨 לינה: SALA Samui Chaweng Beach Resort."
     },
     {
@@ -153,8 +153,8 @@
       "location": "קוסמוי ✈️ קראבי",
       "shortLoc": "קוסמוי - קראבי",
       "category": "transit",
-      "activity": "יום 12: טיסה מקוסמוי לקראבי",
-      "notes": "🏨 צ'ק אין קראבי (9.3–13.3): HOTEL ADAM KRABI (55 sq.m | 39,600 באט / בוקינג 37,259.96 באט).\n⚠️ אזהרת סוכן: תחזוקה וניקיון ירודים והמון תלונות (כמו פנאן) – לשקול להחליף מלון!\n🌙 ערב: שוק לילה Ao Nang Landmark Night Market (כולל מופע אש קטן)."
+      "activity": "טיסה לקראבי PG265 (12:25 ➔ 13:15)",
+      "notes": "✈️ טיסת Bangkok Airways PG265 (קוד הזמנה EPV5D7, מושבים 06C/06D) – המראה 12:25, נחיתה 13:15.\n🏨 צ'ק אין קראבי (9.3–13.3): HOTEL ADAM KRABI (39,600 באט – לבדוק החלפה בעקבות אזהרת הסוכן).\n🌙 ערב: שוק לילה Ao Nang Landmark Night Market (כולל מופע אש קטן)."
     },
     {
       "id": 14,
@@ -165,7 +165,7 @@
       "location": "קראבי",
       "shortLoc": "קראבי",
       "category": "krabi",
-      "activity": "יום 13: טיול יום לריילי ביץ' (Railay Beach)",
+      "activity": "טיול יום לריילי ביץ' (Railay Beach)",
       "notes": "⛵ הגעה לריילי ביץ' בסירה.\n🍽️ לאכול במסעדת Reeve Beach Club (יש שם מופע אש נחמד)."
     },
     {
@@ -177,7 +177,7 @@
       "location": "קראבי",
       "shortLoc": "קראבי",
       "category": "krabi",
-      "activity": "יום 14: הפלגה לאי הונג (Hong Island) דרך Klook",
+      "activity": "הפלגה לאי הונג (Hong Island) דרך Klook",
       "notes": "🏝️ טיול יום לאי הונג דרך Klook.\n💆‍♀️ אחרי השייט: מסאז' מומלץ ב-Sankara."
     },
     {
@@ -189,8 +189,8 @@
       "location": "קראבי",
       "shortLoc": "קראבי",
       "category": "krabi",
-      "activity": "יום 15: יום מנוחה במלון",
-      "notes": "🥥 יום רגוע במלון (לפנק באסאי / בריכה)."
+      "activity": "יום מנוחה במלון",
+      "notes": "🥥 יום רגוע במלון (אסאי / בריכה)."
     },
     {
       "id": 17,
@@ -201,8 +201,8 @@
       "location": "קראבי ➡️ פוקט",
       "shortLoc": "קראבי - פוקט",
       "category": "transit",
-      "activity": "יום 16: יום טיול ומעבר מקראבי לפוקט (נהג סם)",
-      "notes": "🚗 נסיעת יום טיול מקראבי לפוקט (לברר מספר מבתאל / לחפש נהג סם):\n1. מערת הנטיפים Tham Phung Chang\n2. מערת מקדש הקופים Suwan Khuha Cave (עם חלוק אדום)\n3. תצפית Samet Nangshe\n4. בית קפה Ma Doo Bua בפוקט (עלי לוטוס ענקיים וצילומי רחפן – לברר שעת הגעה ושריון מקום).\n🏨 צ'ק אין פוקט (13.3–17.3): Four Points By Marriott Patong Beach (26,000 באט – לבדוק שדרוג מחדר ללא חלון!).\n🍽️ ערב: מסעדת דגים Savoey Seafood + שוק Patong Beach."
+      "activity": "יום טיול ומעבר מקראבי לפוקט (נהג סם)",
+      "notes": "🚗 נסיעת יום טיול מקראבי לפוקט (נהג סם – לקחת מספר מבתאל):\n1. מערת הנטיפים Tham Phung Chang\n2. מערת מקדש הקופים Suwan Khuha Cave (עם חלוק אדום)\n3. תצפית Samet Nangshe\n4. בית קפה Ma Doo Bua בפוקט (עלי לוטוס ענקיים וצילומי רחפן – לברר שעת הגעה ושריון מקום).\n🏨 צ'ק אין פוקט (13.3–17.3): Four Points By Marriott Patong Beach (26,000 באט).\n🍽️ ערב: מסעדת דגים Savoey Seafood + שוק Patong Beach."
     },
     {
       "id": 18,
@@ -213,8 +213,8 @@
       "location": "פוקט",
       "shortLoc": "פוקט",
       "category": "phuket",
-      "activity": "יום 17: טיול 4 האיים (ג'יימס בונד) דרך Klook",
-      "notes": "🚤 הפלגה ל-4 האיים / ג'יימס בונד דרך Klook (לברר מול מי בתאל סגרה; להשוות מול 7 האיים לקופיפי).\n🍽️ ערב: Savoey Seafood Restaurant."
+      "activity": "טיול 4 האיים (ג'יימס בונד) דרך Klook",
+      "notes": "🚤 הפלגה ל-4 האיים / ג'יימס בונד דרך Klook (לברר מול מי בתאל סגרה).\n🍽️ ערב: Savoey Seafood Restaurant."
     },
     {
       "id": 19,
@@ -225,8 +225,8 @@
       "location": "פוקט",
       "shortLoc": "פוקט",
       "category": "phuket",
-      "activity": "יום 18: חופים, קפה ושווקי לילה בפוקט",
-      "notes": "🏖️ Patong Beach + שייקים בחוף + חוף אי פילים (מונית יורדת לחוף עם לבבות לצילומים).\n☕ בית קפה Aungku Craft & Cafe (עיצוב ורדים לצילומים) + סושי טעים ב-Sushibox Patong.\n🛍️ קניון סנטרל + שווקי לילה: Chillva Market ו-Naka Market (פאד תאי!)."
+      "activity": "חופים, קפה ושווקי לילה בפוקט",
+      "notes": "🏖️ Patong Beach + שייקים בחוף + חוף אי פילים (מונית יורדת לחוף עם לבבות לצילומים).\n☕ בית קפה Aungku Craft & Cafe (עיצוב ורדים לצילומים) + סושי ב-Sushibox Patong.\n🛍️ קניון סנטרל + שווקי לילה: Chillva Market ו-Naka Market (פאד תאי!)."
     },
     {
       "id": 20,
@@ -237,7 +237,7 @@
       "location": "פוקט",
       "shortLoc": "פוקט",
       "category": "phuket",
-      "activity": "יום 19: יום ספא מפנק + מנוחה (יום אחרון מלא)",
+      "activity": "יום ספא מפנק + מנוחה (יום אחרון מלא)",
       "notes": "💆‍♀️ יום ספא ב-Phumontra Phuket (הסניף הגדול – לקבוע מקום מראש! עלה ~200 ₪ לאדם: שעתיים אבנים חמות + מסכת קולגן).\n🏨 מנוחה והתארגנות לטיסה."
     },
     {
@@ -249,8 +249,8 @@
       "location": "פוקט ✈️ ישראל",
       "shortLoc": "פוקט - ישראל",
       "category": "flight",
-      "activity": "יום 20: טיסה חזרה מפוקט לישראל",
-      "notes": "✈️ צ'ק אאוט מ-Four Points Patong, הגעה לשדה התעופה וטיסה בצהריים חזרה לארץ."
+      "activity": "טיסת אל על LY88 לישראל (14:30 ➔ 20:40)",
+      "notes": "✈️ צ'ק אאוט מ-Four Points Patong, הגעה לשדה התעופה בפוקט (טרמינל I).\n• טיסת אל על LY88 (קוד הזמנה YJZ4J2, מושבים 31E עידן / 31D רויטל) – המראה 14:30, נחיתה בנתב\"ג טרמינל 3 ב-20:40."
     }
   ],
   "todos": [
@@ -262,11 +262,6 @@
     {
       "id": 202,
       "text": "⚠️ פוקט (13.3–17.3): לבדוק בהצעה את שדרוג החדר ב-Four Points Patong (החדר הרגיל ללא חלון/מרפסת)",
-      "done": false
-    },
-    {
-      "id": 203,
-      "text": "💰 לוודא מול הסוכן השוואת מחיר בוקינג ל-Dusit Princess Chiang Mai (10,191.57 במקום 11,250 באט)",
       "done": false
     },
     {
@@ -289,5 +284,81 @@
       "text": "🏝️ פוקט: לברר מול בתאל דרך מי סגרה טיול 4 האיים (ג'יימס בונד) בקלוק + לקבוע תור מראש לספא Phumontra (הסניף הגדול)",
       "done": false
     }
-  ]
+  ],
+  "expenses": [
+    {
+      "id": 1,
+      "title": "טיסות בינלאומיות אל על (LY81 + LY88) + EL AL Protect (זוג)",
+      "category": "טיסות",
+      "amount": 3486.06,
+      "currency": "USD"
+    },
+    {
+      "id": 2,
+      "title": "טיסת פנים בנגקוק ➔ צ'אנג מאי (AirAsia FD4102 - זוג)",
+      "category": "טיסות",
+      "amount": 0,
+      "currency": "THB"
+    },
+    {
+      "id": 3,
+      "title": "טיסת פנים צ'אנג מאי ➔ קוסמוי (Bangkok Airways PG242 - זוג)",
+      "category": "טיסות",
+      "amount": 19160,
+      "currency": "THB"
+    },
+    {
+      "id": 4,
+      "title": "טיסת פנים קוסמוי ➔ קראבי (Bangkok Airways PG265 - זוג)",
+      "category": "טיסות",
+      "amount": 9400,
+      "currency": "THB"
+    },
+    {
+      "id": 5,
+      "title": "Dusit Princess Chiang Mai (לילה 1: 26.2–27.2)",
+      "category": "מלונות",
+      "amount": 3750,
+      "currency": "THB"
+    },
+    {
+      "id": 6,
+      "title": "טיול 3 ימים לפאי – רד בריק (27.2–1.3)",
+      "category": "אטרקציות",
+      "amount": 13800,
+      "currency": "THB"
+    },
+    {
+      "id": 7,
+      "title": "Dusit Princess Chiang Mai (3 לילות: 1.3–4.3)",
+      "category": "מלונות",
+      "amount": 11250,
+      "currency": "THB"
+    },
+    {
+      "id": 8,
+      "title": "SALA Samui Chaweng Beach Resort (5 לילות: 4.3–9.3)",
+      "category": "מלונות",
+      "amount": 115955,
+      "currency": "THB"
+    },
+    {
+      "id": 9,
+      "title": "מלון בקראבי (4 לילות: 9.3–13.3)",
+      "category": "מלונות",
+      "amount": 39600,
+      "currency": "THB"
+    },
+    {
+      "id": 10,
+      "title": "Four Points by Sheraton Patong (4 לילות: 13.3–17.3)",
+      "category": "מלונות",
+      "amount": 26000,
+      "currency": "THB"
+    }
+  ],
+  "rates": {
+    "usdToIls": 3.65,
+    "thb100ToIls": 10.6
+  }
 }
