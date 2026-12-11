@@ -94,6 +94,88 @@
             gap: 8px;
         }
 
+        /* כרטיס ריכוז מלונות והצעת מחיר */
+        .quote-banner {
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .quote-link-btn {
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .hotel-box {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            background: #fafafa;
+            font-size: 0.88rem;
+        }
+
+        .hotel-box.warning {
+            border-color: #fca5a5;
+            background: #fef2f2;
+        }
+
+        .hotel-box.price-alert {
+            border-color: #fcd34d;
+            background: #fffbeb;
+        }
+
+        .hotel-dates {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.82rem;
+            margin-bottom: 4px;
+        }
+
+        .hotel-name {
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+
+        .hotel-detail {
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .hotel-price {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .hotel-alert-tag {
+            margin-top: 6px;
+            font-size: 0.8rem;
+            padding: 5px 8px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.85);
+            border: 1px solid rgba(0,0,0,0.1);
+            line-height: 1.35;
+        }
+
         /* עיצוב לוח השנה (הטבלה הראשית) */
         .calendar-wrapper {
             overflow-x: auto;
@@ -123,7 +205,7 @@
             border: 1px solid #cbd5e1;
             vertical-align: top;
             padding: 8px;
-            height: 115px;
+            height: 120px;
             font-size: 0.82rem;
             transition: transform 0.1s, filter 0.1s;
         }
@@ -152,7 +234,7 @@
 
         .cal-loc {
             font-weight: 700;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             margin-bottom: 6px;
             color: #0f172a;
             background: rgba(255,255,255,0.65);
@@ -173,10 +255,8 @@
             background: #0d9488;
             border-radius: 50%;
             display: inline-block;
-            title: "יש הערה שמורה";
         }
 
-        /* צבעי תאים בטבלה */
         td.flight { background-color: var(--flight-bg); }
         td.chiangmai { background-color: var(--chiangmai-bg); }
         td.kohsamui { background-color: var(--kohsamui-bg); }
@@ -184,7 +264,6 @@
         td.phuket { background-color: var(--phuket-bg); }
         td.transit { background-color: var(--transit-bg); }
 
-        /* מקרא צבעים */
         .legend {
             display: flex;
             gap: 12px;
@@ -360,7 +439,7 @@
         }
 
         .day-notes-box {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             border-radius: 10px;
             padding: 10px;
             border: 1px solid rgba(0,0,0,0.08);
@@ -371,10 +450,11 @@
             border: none;
             background: transparent;
             resize: vertical;
-            min-height: 44px;
+            min-height: 75px;
             font-size: 0.9rem;
             color: var(--text-main);
             outline: none;
+            line-height: 1.45;
         }
 
         .day-notes-box textarea::placeholder {
@@ -412,7 +492,7 @@
 
 <header>
     <h1>🇹🇭 הטיול שלי לתאילנד</h1>
-    <p>25.2.2027 – 17.3.2027 | לוח שנה, פירוט יומי וגיבוי</p>
+    <p>25.2.2027 – 17.3.2027 | לוח שנה, מלונות והצעות מחיר</p>
 </header>
 
 <div class="container">
@@ -421,7 +501,7 @@
     <div class="section-card">
         <div class="section-title">
             <span>📅 מבט על – טבלת המסלול השבועית</span>
-            <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">לחצי על יום בטבלה כדי לקפוץ להערות שלו 👇</span>
+            <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">לחצי על יום בטבלה כדי לקפוץ לפרטי המלון וההערות 👇</span>
         </div>
         
         <div class="calendar-wrapper">
@@ -448,6 +528,69 @@
             <div class="legend-item"><span class="legend-color" style="background: var(--krabi-bg);"></span> קראבי</div>
             <div class="legend-item"><span class="legend-color" style="background: var(--phuket-bg);"></span> פוקט</div>
             <div class="legend-item"><span class="legend-color" style="background: var(--transit-bg);"></span> מעברים וטיסות פנים</div>
+        </div>
+    </div>
+
+    <!-- ריכוז מלונות והצעת מחיר המטייל תאילנד -->
+    <div class="section-card">
+        <div class="section-title">
+            <span>🏨 ריכוז מלונות וחבילות – המטייל תאילנד</span>
+            <span style="font-size: 0.85rem; color: var(--primary-dark); font-weight: 700;">סה״כ הצעה: 210,355 באט</span>
+        </div>
+
+        <div class="quote-banner">
+            <div>
+                <strong>הצעת מחיר מעודכנת מהסוכן (המטייל תאילנד)</strong>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">כולל קישור ישיר להצעה במערכת הסוכן</div>
+            </div>
+            <a href="https://btc-thai.com/offer/iw/quote?q=5e1808f349331c4ba3eeaa3819a7cc9a0276f138f18830e16eda3436134d427b" target="_blank" class="quote-link-btn">🔗 פתיחת הצעת המחיר</a>
+        </div>
+
+        <div class="hotels-grid">
+            <div class="hotel-box">
+                <div class="hotel-dates">26.2 – 27.2 (לילה 1) | צ'אנג מאי</div>
+                <div class="hotel-name">Dusit Princess Chiang Mai</div>
+                <div class="hotel-detail">סוג חדר: Deluxe 32 sq. m</div>
+                <div class="hotel-price">מחיר: 3,750 באט</div>
+            </div>
+
+            <div class="hotel-box">
+                <div class="hotel-dates">27.2 – 1.3 (2 לילות / 3 ימים) | צ'אנג מאי ופאי</div>
+                <div class="hotel-name">טיול מצ'אנג מאי לפאי – רד בריק</div>
+                <div class="hotel-detail">חבילת טיול + לינה</div>
+                <div class="hotel-price">מחיר: 13,800 באט</div>
+            </div>
+
+            <div class="hotel-box price-alert">
+                <div class="hotel-dates">1.3 – 4.3 (3 לילות) | צ'אנג מאי</div>
+                <div class="hotel-name">Dusit Princess Chiang Mai</div>
+                <div class="hotel-detail">סוג חדר: Deluxe 32 sq. m</div>
+                <div class="hotel-price">הצעת סוכן: 11,250 באט</div>
+                <div class="hotel-alert-tag">💰 <strong>השוואת מחיר:</strong> בבוקינג 10,191.57 באט לאותו חדר – ביקשנו להוריד מחיר.</div>
+            </div>
+
+            <div class="hotel-box">
+                <div class="hotel-dates">4.3 – 9.3 (5 לילות) | קוסמוי</div>
+                <div class="hotel-name">SALA Samui Chaweng Beach Resort</div>
+                <div class="hotel-detail">סוג חדר: Oceanfront Balcony Pool Suite (66 sq m)</div>
+                <div class="hotel-price">מחיר: 115,955 באט</div>
+            </div>
+
+            <div class="hotel-box warning">
+                <div class="hotel-dates">9.3 – 13.3 (4 לילות) | קראבי</div>
+                <div class="hotel-name">HOTEL ADAM KRABI</div>
+                <div class="hotel-detail">סוג חדר: Deluxe Pool Suite Garden View (55 sq.m)</div>
+                <div class="hotel-price">הצעת סוכן: 39,600 באט (בוקינג: 37,259.96 באט)</div>
+                <div class="hotel-alert-tag">⚠️ <strong>אזהרת סוכן:</strong> הסוכן לא ממליץ על המלון (תחזוקה וניקיון ירודים והמון תלונות, בדומה למלון פנאן). בנוסף בבוקינג זול ב-2,340 באט.</div>
+            </div>
+
+            <div class="hotel-box warning">
+                <div class="hotel-dates">13.3 – 17.3 (4 לילות) | פוקט</div>
+                <div class="hotel-name">Four Points by Sheraton Patong Beach</div>
+                <div class="hotel-detail">סוג חדר: Standard Room 27 sqm</div>
+                <div class="hotel-price">מחיר: 26,000 באט</div>
+                <div class="hotel-alert-tag">⚠️ <strong>הערת סוכן:</strong> מלון מעולה ומרכזי, אך החדרים ההתחלתיים (Standard) ללא חלון או מרפסת – לשקול שדרוג חדר בהצעה.</div>
+            </div>
         </div>
     </div>
 
@@ -493,35 +636,37 @@
 <div class="status-toast" id="toast">השינויים נשמרו בטלפון ✓</div>
 
 <script>
-    // dayOfWeek: 0 = ראשון, 1 = שני, ..., 6 = שבת
     const defaultItinerary = [
         { id: 1, week: 0, dayOfWeek: 4, date: "25.2.27", dayName: "יום חמישי", location: "ישראל ✈️ בנגקוק", shortLoc: "ישראל - בנגקוק", category: "flight", activity: "יום טיסה בלבד", notes: "" },
-        { id: 2, week: 0, dayOfWeek: 5, date: "26.2.27", dayName: "יום שישי", location: "בנגקוק ✈️ צ'אנג מאי", shortLoc: "בנגקוק - צ'אנג מאי", category: "transit", activity: "יום טיסות בלבד", notes: "" },
-        { id: 3, week: 0, dayOfWeek: 6, date: "27.2.27", dayName: "יום שבת", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 1)", notes: "" },
+        { id: 2, week: 0, dayOfWeek: 5, date: "26.2.27", dayName: "יום שישי", location: "בנגקוק ✈️ צ'אנג מאי", shortLoc: "בנגקוק - צ'אנג מאי", category: "transit", activity: "יום טיסות בלבד + צ'ק אין בצ'אנג מאי", notes: "🏨 מלון (26.2–27.2): Dusit Princess Chiang Mai\n🛏️ חדר: Deluxe 32 sq. m | מחיר: 3,750 באט (המטייל תאילנד)" },
+        { id: 3, week: 0, dayOfWeek: 6, date: "27.2.27", dayName: "יום שבת", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי / פאי", category: "chiangmai", activity: "טיול 3 ימים לפאי – רד בריק (יום 1)", notes: "🚐 חבילת טיול רד בריק (27.2–1.3) | מחיר כולל: 13,800 באט" },
         
-        { id: 4, week: 1, dayOfWeek: 0, date: "28.2.27", dayName: "יום ראשון", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 2)", notes: "" },
-        { id: 5, week: 1, dayOfWeek: 1, date: "1.3.27", dayName: "יום שני", location: "צ'אנג מאי / פאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 3)", notes: "" },
-        { id: 6, week: 1, dayOfWeek: 2, date: "2.3.27", dayName: "יום שלישי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "יום אומגות קינגקונג", notes: "" },
-        { id: 7, week: 1, dayOfWeek: 3, date: "3.3.27", dayName: "יום רביעי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "סדנת בישול", notes: "" },
-        { id: 8, week: 1, dayOfWeek: 4, date: "4.3.27", dayName: "יום חמישי", location: "צ'אנג מאי ✈️ קוסמוי", shortLoc: "צ'אנג מאי - קוסמוי", category: "transit", activity: "יום מעבר וטיסה", notes: "" },
-        { id: 9, week: 1, dayOfWeek: 5, date: "5.3.27", dayName: "יום שישי", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "טיול אופנוע ים (חן תאילנד)", notes: "" },
-        { id: 10, week: 1, dayOfWeek: 6, date: "6.3.27", dayName: "יום שבת", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "מופע אש קוקוטמאס (לברר באקסל של בתאל)", notes: "" },
+        { id: 4, week: 1, dayOfWeek: 0, date: "28.2.27", dayName: "יום ראשון", location: "צ'אנג מאי / פאי", shortLoc: "פאי (רד בריק)", category: "chiangmai", activity: "טיול 3 ימים לפאי – רד בריק (יום 2)", notes: "🚐 המשך טיול רד בריק בפאי (כלול בחבילת 13,800 באט)" },
+        { id: 5, week: 1, dayOfWeek: 1, date: "1.3.27", dayName: "יום שני", location: "צ'אנג מאי / פאי", shortLoc: "חזרה לצ'אנג מאי", category: "chiangmai", activity: "טיול 3 ימים לפאי (יום 3) + חזרה לצ'אנג מאי", notes: "🏨 צ'ק אין (1.3–4.3): Dusit Princess Chiang Mai\n🛏️ חדר: Deluxe 32 sq. m | מחיר סוכן: 11,250 באט (בבוקינג: 10,191.57 באט - ביקשנו השוואת מחיר)" },
+        { id: 6, week: 1, dayOfWeek: 2, date: "2.3.27", dayName: "יום שלישי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "יום אומגות קינגקונג", notes: "🏨 לינה: Dusit Princess Chiang Mai" },
+        { id: 7, week: 1, dayOfWeek: 3, date: "3.3.27", dayName: "יום רביעי", location: "צ'אנג מאי", shortLoc: "צ'אנג מאי", category: "chiangmai", activity: "סדנת בישול", notes: "🏨 לינה: Dusit Princess Chiang Mai" },
+        { id: 8, week: 1, dayOfWeek: 4, date: "4.3.27", dayName: "יום חמישי", location: "צ'אנג מאי ✈️ קוסמוי", shortLoc: "צ'אנג מאי - קוסמוי", category: "transit", activity: "יום מעבר וטיסה לצ'אנג מאי - קוסמוי", notes: "🏨 צ'ק אין קוסמוי (4.3–9.3): SALA Samui Chaweng Beach Resort\n🛏️ חדר: Oceanfront Balcony Pool Suite (66 sq m) | מחיר: 115,955 באט" },
+        { id: 9, week: 1, dayOfWeek: 5, date: "5.3.27", dayName: "יום שישי", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "טיול אופנוע ים (חן תאילנד)", notes: "🏨 לינה: SALA Samui Chaweng Beach Resort" },
+        { id: 10, week: 1, dayOfWeek: 6, date: "6.3.27", dayName: "יום שבת", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "מופע אש קוקוטמאס (לברר באקסל של בתאל)", notes: "🏨 לינה: SALA Samui Chaweng Beach Resort" },
         
-        { id: 11, week: 2, dayOfWeek: 0, date: "7.3.27", dayName: "יום ראשון", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "טיול טרקטורונים", notes: "" },
-        { id: 12, week: 2, dayOfWeek: 1, date: "8.3.27", dayName: "יום שני", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "תצפית יפה בקוסמוי - Jungle Club", notes: "" },
-        { id: 13, week: 2, dayOfWeek: 2, date: "9.3.27", dayName: "יום שלישי", location: "קוסמוי ✈️ קראבי", shortLoc: "קוסמוי - קראבי", category: "transit", activity: "טיסה מקוסמוי לקראבי", notes: "" },
-        { id: 14, week: 2, dayOfWeek: 3, date: "10.3.27", dayName: "יום רביעי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "טיול יום לריילי ביץ'", notes: "" },
-        { id: 15, week: 2, dayOfWeek: 4, date: "11.3.27", dayName: "יום חמישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "טיול לאי הונג קונג (Klook)", notes: "" },
-        { id: 16, week: 2, dayOfWeek: 5, date: "12.3.27", dayName: "יום שישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום במלון", notes: "" },
-        { id: 17, week: 2, dayOfWeek: 6, date: "13.3.27", dayName: "יום שבת", location: "קראבי ➡️ פוקט", shortLoc: "קראבי - פוקט", category: "transit", activity: "רכב יום טיול (מספר מבתאל)", notes: "" },
+        { id: 11, week: 2, dayOfWeek: 0, date: "7.3.27", dayName: "יום ראשון", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "טיול טרקטורונים", notes: "🏨 לינה: SALA Samui Chaweng Beach Resort" },
+        { id: 12, week: 2, dayOfWeek: 1, date: "8.3.27", dayName: "יום שני", location: "קוסמוי", shortLoc: "קוסמוי", category: "kohsamui", activity: "תצפית יפה בקוסמוי - Jungle Club", notes: "🏨 לינה: SALA Samui Chaweng Beach Resort" },
+        { id: 13, week: 2, dayOfWeek: 2, date: "9.3.27", dayName: "יום שלישי", location: "קוסמוי ✈️ קראבי", shortLoc: "קוסמוי - קראבי", category: "transit", activity: "טיסה מקוסמוי לקראבי", notes: "🏨 צ'ק אין קראבי (9.3–13.3): HOTEL ADAM KRABI\n🛏️ חדר: Deluxe Pool Suite Garden View (55 sq.m) | מחיר: 39,600 באט (בוקינג: 37,259.96 באט)\n⚠️ אזהרת סוכן: תחזוקה וניקיון ירודים והמון תלונות (כמו מלון פנאן) - לשקול להחליף!" },
+        { id: 14, week: 2, dayOfWeek: 3, date: "10.3.27", dayName: "יום רביעי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "טיול יום לריילי ביץ'", notes: "🏨 לינה: HOTEL ADAM KRABI (או מלון חלופי)" },
+        { id: 15, week: 2, dayOfWeek: 4, date: "11.3.27", dayName: "יום חמישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "טיול לאי הונג קונג (Klook)", notes: "🏨 לינה: HOTEL ADAM KRABI (או מלון חלופי)" },
+        { id: 16, week: 2, dayOfWeek: 5, date: "12.3.27", dayName: "יום שישי", location: "קראבי", shortLoc: "קראבי", category: "krabi", activity: "יום במלון", notes: "🏨 לינה: HOTEL ADAM KRABI (או מלון חלופי)" },
+        { id: 17, week: 2, dayOfWeek: 6, date: "13.3.27", dayName: "יום שבת", location: "קראבי ➡️ פוקט", shortLoc: "קראבי - פוקט", category: "transit", activity: "רכב יום טיול (מספר מבתאל)", notes: "🏨 צ'ק אין פוקט (13.3–17.3): Four Points By Marriott Patong Beach Resort\n🛏️ חדר: Standard Room 27 sqm | מחיר: 26,000 באט\n⚠️ הערת סוכן: חדר Standard ללא חלון או מרפסת – לבדוק אופציית שדרוג!" },
         
-        { id: 18, week: 3, dayOfWeek: 0, date: "14.3.27", dayName: "יום ראשון", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "טיול 4 איים - Klook (לברר מול מי)", notes: "" },
-        { id: 19, week: 3, dayOfWeek: 1, date: "15.3.27", dayName: "יום שני", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום ספא", notes: "" },
-        { id: 20, week: 3, dayOfWeek: 2, date: "16.3.27", dayName: "יום שלישי", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום במלון מנוחה", notes: "" },
-        { id: 21, week: 3, dayOfWeek: 3, date: "17.3.27", dayName: "יום רביעי", location: "פוקט ✈️ ישראל", shortLoc: "פוקט - ישראל", category: "flight", activity: "יום עזיבה לארץ", notes: "" }
+        { id: 18, week: 3, dayOfWeek: 0, date: "14.3.27", dayName: "יום ראשון", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "טיול 4 איים - Klook (לברר מול מי)", notes: "🏨 לינה: Four Points By Marriott Patong Beach" },
+        { id: 19, week: 3, dayOfWeek: 1, date: "15.3.27", dayName: "יום שני", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום ספא", notes: "🏨 לינה: Four Points By Marriott Patong Beach" },
+        { id: 20, week: 3, dayOfWeek: 2, date: "16.3.27", dayName: "יום שלישי", location: "פוקט", shortLoc: "פוקט", category: "phuket", activity: "יום במלון מנוחה", notes: "🏨 לינה: Four Points By Marriott Patong Beach" },
+        { id: 21, week: 3, dayOfWeek: 3, date: "17.3.27", dayName: "יום רביעי", location: "פוקט ✈️ ישראל", shortLoc: "פוקט - ישראל", category: "flight", activity: "יום עזיבה לארץ", notes: "✈️ צ'ק אאוט מ-Four Points Patong וטיסה חזרה לישראל" }
     ];
 
     const defaultTodos = [
+        { id: 201, text: "⚠️ דחוף קראבי (9.3–13.3): הסוכן מזהיר ש-HOTEL ADAM KRABI ברמת תחזוקה וניקיון ירודה (כמו פנאן) – להחליף מלון או לבקש חלופה!", done: false },
+        { id: 202, text: "⚠️ פוקט (13.3–17.3): לבדוק בהצעה את שדרוג החדר ב-Four Points Patong (החדר הרגיל ללא חלון/מרפסת)", done: false },
+        { id: 203, text: "💰 לוודא מול הסוכן השוואת מחיר בוקינג ל-Dusit Princess Chiang Mai (10,191.57 במקום 11,250 באט)", done: false },
         { id: 101, text: "לברר באקסל של בתאל לגבי מופע אש / מסעדת קוקוטמאס (6.3)", done: false },
         { id: 102, text: "לקחת מספר מבתאל לרכב יום טיול מקראבי לפוקט (13.3)", done: false },
         { id: 103, text: "לברר מול מי סוגרים טיול 4 איים בפוקט דרך Klook (14.3)", done: false },
@@ -529,15 +674,15 @@
     ];
 
     let appData = {
-        itinerary: JSON.parse(localStorage.getItem('thailand_itinerary_v2')) || defaultItinerary,
-        todos: JSON.parse(localStorage.getItem('thailand_todos_v2')) || defaultTodos
+        itinerary: JSON.parse(localStorage.getItem('thailand_itinerary_v3')) || defaultItinerary,
+        todos: JSON.parse(localStorage.getItem('thailand_todos_v3')) || defaultTodos
     };
 
     let currentFilter = 'all';
 
     function saveData() {
-        localStorage.setItem('thailand_itinerary_v2', JSON.stringify(appData.itinerary));
-        localStorage.setItem('thailand_todos_v2', JSON.stringify(appData.todos));
+        localStorage.setItem('thailand_itinerary_v3', JSON.stringify(appData.itinerary));
+        localStorage.setItem('thailand_todos_v3', JSON.stringify(appData.todos));
         showToast("נשמר בטלפון ✓");
     }
 
@@ -565,7 +710,7 @@
                     td.innerHTML = `
                         <div class="cal-date">
                             <span>${dayObj.date}</span>
-                            ${hasNote ? '<span class="cal-note-dot" title="קיימת הערה שמורה"></span>' : ''}
+                            ${hasNote ? '<span class="cal-note-dot" title="קיימים פרטי מלון / הערות"></span>' : ''}
                         </div>
                         <div class="cal-loc">${dayObj.shortLoc}</div>
                         <div class="cal-act">${dayObj.activity}</div>
@@ -580,7 +725,6 @@
     }
 
     function scrollToDay(id) {
-        // אם יש סינון פעיל שמסתיר את היום, נחזיר להצגת הכל
         if (currentFilter !== 'all') {
             const allBtn = document.querySelector('.filter-btn');
             filterDays('all', allBtn);
@@ -647,7 +791,7 @@
         if (day) {
             day.notes = value;
             saveData();
-            renderCalendar(); // מעדכן את הנקודה הירוקה בטבלה
+            renderCalendar();
         }
     }
 
@@ -718,8 +862,8 @@
 
     function resetData() {
         if (confirm("האם את בטוחה שברצונך לאפס את כל ההערות והמשימות לברירת המחדל?")) {
-            localStorage.removeItem('thailand_itinerary_v2');
-            localStorage.removeItem('thailand_todos_v2');
+            localStorage.removeItem('thailand_itinerary_v3');
+            localStorage.removeItem('thailand_todos_v3');
             appData = {
                 itinerary: JSON.parse(JSON.stringify(defaultItinerary)),
                 todos: JSON.parse(JSON.stringify(defaultTodos))
@@ -731,7 +875,6 @@
         }
     }
 
-    // אתחול ראשוני
     renderCalendar();
     renderTodos();
     renderItinerary();
