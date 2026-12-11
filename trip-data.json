@@ -1,0 +1,293 @@
+{
+  "itinerary": [
+    {
+      "id": 1,
+      "week": 0,
+      "dayOfWeek": 4,
+      "date": "25.2.27",
+      "dayName": "יום חמישי",
+      "location": "ישראל ✈️ בנגקוק",
+      "shortLoc": "ישראל - בנגקוק",
+      "category": "flight",
+      "activity": "יום טיסה בלבד",
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "week": 0,
+      "dayOfWeek": 5,
+      "date": "26.2.27",
+      "dayName": "יום שישי",
+      "location": "בנגקוק ✈️ צ'אנג מאי",
+      "shortLoc": "בנגקוק - צ'אנג מאי",
+      "category": "transit",
+      "activity": "יום טיסות בלבד + צ'ק אין בצ'אנג מאי",
+      "notes": "🏨 מלון (26.2–27.2): Dusit Princess Chiang Mai\n🛏️ חדר: Deluxe 32 sq. m | מחיר: 3,750 באט (המטייל תאילנד)"
+    },
+    {
+      "id": 3,
+      "week": 0,
+      "dayOfWeek": 6,
+      "date": "27.2.27",
+      "dayName": "יום שבת",
+      "location": "צ'אנג מאי / פאי",
+      "shortLoc": "צ'אנג מאי / פאי",
+      "category": "chiangmai",
+      "activity": "טיול 3 ימים לפאי – רד בריק (יום 1)",
+      "notes": "🚐 חבילת טיול רד בריק (27.2–1.3) | מחיר כולל: 13,800 באט"
+    },
+    {
+      "id": 4,
+      "week": 1,
+      "dayOfWeek": 0,
+      "date": "28.2.27",
+      "dayName": "יום ראשון",
+      "location": "צ'אנג מאי / פאי",
+      "shortLoc": "פאי (רד בריק)",
+      "category": "chiangmai",
+      "activity": "טיול 3 ימים לפאי – רד בריק (יום 2)",
+      "notes": "🚐 המשך טיול רד בריק בפאי (כלול בחבילת 13,800 באט)"
+    },
+    {
+      "id": 5,
+      "week": 1,
+      "dayOfWeek": 1,
+      "date": "1.3.27",
+      "dayName": "יום שני",
+      "location": "צ'אנג מאי / פאי",
+      "shortLoc": "חזרה לצ'אנג מאי",
+      "category": "chiangmai",
+      "activity": "טיול 3 ימים לפאי (יום 3) + חזרה לצ'אנג מאי",
+      "notes": "🏨 צ'ק אין (1.3–4.3): Dusit Princess Chiang Mai\n🛏️ חדר: Deluxe 32 sq. m | מחיר סוכן: 11,250 באט (בבוקינג: 10,191.57 באט - ביקשנו השוואת מחיר)"
+    },
+    {
+      "id": 6,
+      "week": 1,
+      "dayOfWeek": 2,
+      "date": "2.3.27",
+      "dayName": "יום שלישי",
+      "location": "צ'אנג מאי",
+      "shortLoc": "צ'אנג מאי",
+      "category": "chiangmai",
+      "activity": "יום אומגות קינגקונג",
+      "notes": "🏨 לינה: Dusit Princess Chiang Mai"
+    },
+    {
+      "id": 7,
+      "week": 1,
+      "dayOfWeek": 3,
+      "date": "3.3.27",
+      "dayName": "יום רביעי",
+      "location": "צ'אנג מאי",
+      "shortLoc": "צ'אנג מאי",
+      "category": "chiangmai",
+      "activity": "סדנת בישול",
+      "notes": "🏨 לינה: Dusit Princess Chiang Mai"
+    },
+    {
+      "id": 8,
+      "week": 1,
+      "dayOfWeek": 4,
+      "date": "4.3.27",
+      "dayName": "יום חמישי",
+      "location": "צ'אנג מאי ✈️ קוסמוי",
+      "shortLoc": "צ'אנג מאי - קוסמוי",
+      "category": "transit",
+      "activity": "יום מעבר וטיסה לצ'אנג מאי - קוסמוי",
+      "notes": "🏨 צ'ק אין קוסמוי (4.3–9.3): SALA Samui Chaweng Beach Resort\n🛏️ חדר: Oceanfront Balcony Pool Suite (66 sq m) | מחיר: 115,955 באט"
+    },
+    {
+      "id": 9,
+      "week": 1,
+      "dayOfWeek": 5,
+      "date": "5.3.27",
+      "dayName": "יום שישי",
+      "location": "קוסמוי",
+      "shortLoc": "קוסמוי",
+      "category": "kohsamui",
+      "activity": "טיול אופנוע ים (חן תאילנד)",
+      "notes": "🏨 לינה: SALA Samui Chaweng Beach Resort"
+    },
+    {
+      "id": 10,
+      "week": 1,
+      "dayOfWeek": 6,
+      "date": "6.3.27",
+      "dayName": "יום שבת",
+      "location": "קוסמוי",
+      "shortLoc": "קוסמוי",
+      "category": "kohsamui",
+      "activity": "מופע אש קוקוטמאס (לברר באקסל של בתאל)",
+      "notes": "🏨 לינה: SALA Samui Chaweng Beach Resort"
+    },
+    {
+      "id": 11,
+      "week": 2,
+      "dayOfWeek": 0,
+      "date": "7.3.27",
+      "dayName": "יום ראשון",
+      "location": "קוסמוי",
+      "shortLoc": "קוסמוי",
+      "category": "kohsamui",
+      "activity": "טיול טרקטורונים",
+      "notes": "🏨 לינה: SALA Samui Chaweng Beach Resort"
+    },
+    {
+      "id": 12,
+      "week": 2,
+      "dayOfWeek": 1,
+      "date": "8.3.27",
+      "dayName": "יום שני",
+      "location": "קוסמוי",
+      "shortLoc": "קוסמוי",
+      "category": "kohsamui",
+      "activity": "תצפית יפה בקוסמוי - Jungle Club",
+      "notes": "🏨 לינה: SALA Samui Chaweng Beach Resort"
+    },
+    {
+      "id": 13,
+      "week": 2,
+      "dayOfWeek": 2,
+      "date": "9.3.27",
+      "dayName": "יום שלישי",
+      "location": "קוסמוי ✈️ קראבי",
+      "shortLoc": "קוסמוי - קראבי",
+      "category": "transit",
+      "activity": "טיסה מקוסמוי לקראבי",
+      "notes": "🏨 צ'ק אין קראבי (9.3–13.3): HOTEL ADAM KRABI\n🛏️ חדר: Deluxe Pool Suite Garden View (55 sq.m) | מחיר: 39,600 באט (בוקינג: 37,259.96 באט)\n⚠️ אזהרת סוכן: תחזוקה וניקיון ירודים והמון תלונות (כמו מלון פנאן) - לשקול להחליף!"
+    },
+    {
+      "id": 14,
+      "week": 2,
+      "dayOfWeek": 3,
+      "date": "10.3.27",
+      "dayName": "יום רביעי",
+      "location": "קראבי",
+      "shortLoc": "קראבי",
+      "category": "krabi",
+      "activity": "טיול יום לריילי ביץ'",
+      "notes": "🏨 לינה: HOTEL ADAM KRABI (או מלון חלופי)"
+    },
+    {
+      "id": 15,
+      "week": 2,
+      "dayOfWeek": 4,
+      "date": "11.3.27",
+      "dayName": "יום חמישי",
+      "location": "קראבי",
+      "shortLoc": "קראבי",
+      "category": "krabi",
+      "activity": "טיול לאי הונג קונג (Klook)",
+      "notes": "🏨 לינה: HOTEL ADAM KRABI (או מלון חלופי)"
+    },
+    {
+      "id": 16,
+      "week": 2,
+      "dayOfWeek": 5,
+      "date": "12.3.27",
+      "dayName": "יום שישי",
+      "location": "קראבי",
+      "shortLoc": "קראבי",
+      "category": "krabi",
+      "activity": "יום במלון",
+      "notes": "🏨 לינה: HOTEL ADAM KRABI (או מלון חלופי)"
+    },
+    {
+      "id": 17,
+      "week": 2,
+      "dayOfWeek": 6,
+      "date": "13.3.27",
+      "dayName": "יום שבת",
+      "location": "קראבי ➡️ פוקט",
+      "shortLoc": "קראבי - פוקט",
+      "category": "transit",
+      "activity": "רכב יום טיול (מספר מבתאל)",
+      "notes": "🏨 צ'ק אין פוקט (13.3–17.3): Four Points By Marriott Patong Beach Resort\n🛏️ חדר: Standard Room 27 sqm | מחיר: 26,000 באט\n⚠️ הערת סוכן: חדר Standard ללא חלון או מרפסת – לבדוק אופציית שדרוג!"
+    },
+    {
+      "id": 18,
+      "week": 3,
+      "dayOfWeek": 0,
+      "date": "14.3.27",
+      "dayName": "יום ראשון",
+      "location": "פוקט",
+      "shortLoc": "פוקט",
+      "category": "phuket",
+      "activity": "טיול 4 איים - Klook (לברר מול מי)",
+      "notes": "🏨 לינה: Four Points By Marriott Patong Beach"
+    },
+    {
+      "id": 19,
+      "week": 3,
+      "dayOfWeek": 1,
+      "date": "15.3.27",
+      "dayName": "יום שני",
+      "location": "פוקט",
+      "shortLoc": "פוקט",
+      "category": "phuket",
+      "activity": "יום ספא",
+      "notes": "🏨 לינה: Four Points By Marriott Patong Beach"
+    },
+    {
+      "id": 20,
+      "week": 3,
+      "dayOfWeek": 2,
+      "date": "16.3.27",
+      "dayName": "יום שלישי",
+      "location": "פוקט",
+      "shortLoc": "פוקט",
+      "category": "phuket",
+      "activity": "יום במלון מנוחה",
+      "notes": "🏨 לינה: Four Points By Marriott Patong Beach"
+    },
+    {
+      "id": 21,
+      "week": 3,
+      "dayOfWeek": 3,
+      "date": "17.3.27",
+      "dayName": "יום רביעי",
+      "location": "פוקט ✈️ ישראל",
+      "shortLoc": "פוקט - ישראל",
+      "category": "flight",
+      "activity": "יום עזיבה לארץ",
+      "notes": "✈️ צ'ק אאוט מ-Four Points Patong וטיסה חזרה לישראל"
+    }
+  ],
+  "todos": [
+    {
+      "id": 201,
+      "text": "⚠️ דחוף קראבי (9.3–13.3): הסוכן מזהיר ש-HOTEL ADAM KRABI ברמת תחזוקה וניקיון ירודה (כמו פנאן) – להחליף מלון או לבקש חלופה!",
+      "done": false
+    },
+    {
+      "id": 202,
+      "text": "⚠️ פוקט (13.3–17.3): לבדוק בהצעה את שדרוג החדר ב-Four Points Patong (החדר הרגיל ללא חלון/מרפסת)",
+      "done": false
+    },
+    {
+      "id": 203,
+      "text": "💰 לוודא מול הסוכן השוואת מחיר בוקינג ל-Dusit Princess Chiang Mai (10,191.57 במקום 11,250 באט)",
+      "done": false
+    },
+    {
+      "id": 101,
+      "text": "לברר באקסל של בתאל לגבי מופע אש / מסעדת קוקוטמאס (6.3)",
+      "done": false
+    },
+    {
+      "id": 102,
+      "text": "לקחת מספר מבתאל לרכב יום טיול מקראבי לפוקט (13.3)",
+      "done": false
+    },
+    {
+      "id": 103,
+      "text": "לברר מול מי סוגרים טיול 4 איים בפוקט דרך Klook (14.3)",
+      "done": false
+    },
+    {
+      "id": 104,
+      "text": "לוודא סגירת טיול אופנוע ים דרך חן תאילנד (5.3)",
+      "done": false
+    }
+  ]
+}
